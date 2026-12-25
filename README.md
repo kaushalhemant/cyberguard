@@ -1,52 +1,55 @@
-# 🛡️ CyberGuard — Threat Monitoring & Breach Intelligence Workstation
+# CyberGuard — Threat Monitoring & Breach Intelligence Workstation
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Express](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3176C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6.2-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Express](https://img.shields.io/badge/Express-4.21-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![CI](https://github.com/kaushalhemant/cyberguard/actions/workflows/ci.yml/badge.svg)](https://github.com/kaushalhemant/cyberguard/actions/workflows/ci.yml)
 
-> **CyberGuard** is an evidence-first, deterministic Cyber Threat Intelligence, Data Breach Investigation, and SIEM Incident Management Workstation. Built for enterprise security operations (SOC), incident response teams (DFIR), and compliance-critical environments.
+**Live app:** [cyberguard-omega.vercel.app](https://cyberguard-omega.vercel.app)
+
+CyberGuard is a breach intelligence and threat monitoring platform. It covers email breach checks, CVE research, URL and hash scanning, OSINT, STIX export, and incident case management in one dashboard. It runs in demo mode without paid API keys.
 
 ---
 
-## 🏛️ Verified Architecture & System Design
 
-CyberGuard is engineered as a unified full-stack cybersecurity workstation:
+## Architecture
 
-```
+CyberGuard is one full-stack app: a React + Vite dashboard in `src/` and an Express-compatible API in `src/server/`. For Vercel, the API is bundled into `api/index.js` as a serverless function. The local dev server is `server.ts`.
+
+```text
 cyberguard/
-├── api/
-│   └── [...path].ts             # Unified Express/Vercel serverless API router
+├── api/index.js                  # Bundled serverless API entry (built from src/server/apiHandler.ts)
 ├── src/
+│   ├── App.tsx, main.tsx         # App root and tab routing
+│   ├── index.css                 # IBM Carbon Gray 100 theme, IBM Plex fonts, flat surfaces
 │   ├── components/
-│   │   ├── Dashboard.tsx        # SOC Analyst Workstation, Presets Toolbar & Modals
-│   │   ├── ThreatIntel.tsx      # Threat Feeds & Phishing Tactics Dashboard
-│   │   ├── Terminal.tsx         # Interactive In-Browser Security Diagnostics Console
-│   │   ├── UsageAudit.tsx       # Audit Trail & Session Activity Logger
-│   │   └── PrivacyStatementModal.tsx # Zero-Retention & GDPR Compliance Notice
-│   ├── lib/
-│   │   ├── clientThreatEngine.ts # Offline-resilient deterministic threat scoring
-│   │   ├── pdfGenerator.ts      # Executive A4 Briefing & SIEM DFIR PDF Exporter
-│   │   └── api.ts               # Safe API client with resilient error boundaries
-│   ├── server/
-│   │   ├── security.ts          # SSRF Defense, HMAC Session Tokens, Single-Use OTPs
-│   │   ├── threatEngine.ts      # Evidence Engine: URL, Hash, CVE, Breach, OSINT
-│   │   ├── db.ts                # Local JSON state store with payment verification
-│   │   └── scanners/
-│   │       └── urlScanner.ts    # SSRF-guarded URL fetcher & redirect inspector
-│   ├── types.ts                 # Authoritative TypeScript interfaces & models
-│   ├── App.tsx                  # Main App with Session Auth & Tab Routing
-│   └── index.css                # Midnight/Slate SOC Theme & Glassmorphism Design
-├── tests/
-│   └── api_integration_suite.ts # Comprehensive 25-test End-to-End API Suite
-├── server.ts                    # Local Express development server
-├── supabase_schema.sql          # Hardened Supabase SQL schema with Row-Level Security
-└── package.json                 # Project scripts and dependencies
+│   │   ├── Dashboard.tsx         # Main SOC workstation shell
+│   │   ├── HelpGuideModal.tsx    # In-app "Quick Guide" (plain-language help)
+│   │   ├── Terminal.tsx          # In-browser diagnostics console
+│   │   ├── ReportView.tsx        # Report viewer
+│   │   ├── UsageAudit.tsx        # Session activity audit trail
+│   │   ├── layout/               # Header and Sidebar
+│   │   ├── modals/               # Quick investigation and new incident dialogs
+│   │   └── views/                # Tool views (CVE, OSINT, URL, hash, breach, STIX, and more)
+│   ├── lib/                      # API client, client-side threat engine, PDF generator, view guide
+│   └── server/
+│       ├── apiHandler.ts         # API router for the local server and Vercel
+│       ├── security.ts           # SSRF defense, HMAC session tokens, single-use OTPs
+│       ├── threatEngine.ts       # Evidence engine: URL, hash, CVE, breach, OSINT
+│       ├── db.ts                 # Encrypted local JSON store with Supabase sync
+│       └── scanners/             # CVE, URL, breach, hash, image, Sublime, and unified scanners
+├── tests/api_integration_suite.ts # 30-case API integration suite
+├── supabase_schema.sql           # Supabase schema with row-level security
+└── server.ts                     # Local Express development server
 ```
 
+**Third-party content:** `sublime-rules/` is the open-source Sublime Security rules repository (MIT license, kept in `sublime-rules/LICENSE`). CVE fallback data comes from the NIST NVD feed.
+
 ---
+
 
 ## 🔍 Threat Intelligence & Investigation Capabilities
 
@@ -83,7 +86,7 @@ cyberguard/
 
 ---
 
-## 🔒 Security & Authorization Architecture
+## Security Controls
 
 - **HMAC Session Tokens**: Cryptographically signed SHA-256 session tokens with 24-hour expiration and constant-time signature validation (`crypto.timingSafeEqual`).
 - **Single-Use 6-Digit OTPs**: Time-limited (5-minute expiration) authentication codes with automated replay prevention (invalidated upon first use) and maximum 5-attempt brute-force lockouts.
@@ -93,7 +96,19 @@ cyberguard/
 
 ---
 
-## 🚀 Windows-Compatible Run Commands
+## Quality Checks
+
+```bash
+npm run lint    # TypeScript type check
+npm test        # API integration suite (30 cases)
+npm run build   # production build (front end + serverless API)
+```
+
+CI (`.github/workflows/ci.yml`) runs all three on every push.
+
+---
+
+## Run Commands
 
 ### 1. Installation
 Open PowerShell in the project directory:
@@ -120,11 +135,11 @@ Open your browser and navigate to: **`http://localhost:3000`**
 ```powershell
 npx tsx tests/api_integration_suite.ts
 ```
-*Expected result: 25 PASSED | 0 FAILED*
+*Expected result: 30 PASSED | 0 FAILED*
 
 ---
 
-## 🎯 Reproducible Demonstration Workflow
+## Demo Walkthrough
 
 CyberGuard includes a dedicated **Investigation Demonstration Presets** bar at the top of the workstation for interviews and client demonstrations:
 

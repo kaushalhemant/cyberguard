@@ -8,3 +8,5 @@ coverage/
 !.env.example
 scratch/
 .vite/
+
+db.json
