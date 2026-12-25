@@ -23,6 +23,8 @@ import SatelliteMeshView from './views/SatelliteMeshView';
 import ComplianceView from './views/ComplianceView';
 import NewIncidentModal from './modals/NewIncidentModal';
 import QuickInvestigationModal from './modals/QuickInvestigationModal';
+import HelpGuideModal from './HelpGuideModal';
+import { useEscapeKey } from '../lib/useEscapeKey';
 import { safeJsonResponse } from '../lib/api';
 import {
   clientLookupEmail,
@@ -66,6 +68,8 @@ export default function Dashboard({
   const [showNewIncidentModal, setShowNewIncidentModal] = useState(false);
   const [showQuickInvestigationModal, setShowQuickInvestigationModal] = useState(false);
   const [showTerminal, setShowTerminal] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+  useEscapeKey(showTerminal, () => setShowTerminal(false));
 
   // Global Loading & Error State
   const [loading, setLoading] = useState(false);
@@ -680,20 +684,20 @@ export default function Dashboard({
   // Map active tab to human-readable title
   const getTabTitle = (tab: NavigationTab) => {
     switch (tab) {
-      case 'command-center': return 'COMMAND CENTER';
-      case 'threat-radar': return 'GLOBAL THREAT RADAR';
-      case 'stix-bundler': return 'STIX EVIDENCE BUNDLER';
-      case 'satellite-mesh': return 'LEO SATELLITE MESH';
-      case 'url-scanner': return 'URL & PHISHING REPUTATION';
-      case 'osint-inspector': return 'OSINT IP & ASN RECON';
-      case 'hash-forensics': return 'MALWARE HASH & BINARY FORENSICS';
-      case 'deepfake-detection': return 'NEURAL DEEPFAKE FORENSICS LAB';
-      case 'cve-database': return 'NIST NVD CVE DATABASE';
-      case 'email-breach': return 'EXPOSURE & EMAIL BREACH AUDITOR';
-      case 'siem-incidents': return 'SIEM INCIDENT RESPONSE MATRIX';
-      case 'ai-soc-swarm': return 'AUTONOMOUS AI SOC DEFENSE SWARM';
-      case 'pqc-audit': return 'POST-QUANTUM CRYPTOGRAPHY AUDIT';
-      case 'compliance-settings': return 'COMPLIANCE & ZERO-RETENTION TRUST';
+      case 'command-center': return 'OVERVIEW';
+      case 'threat-radar': return 'THREAT MAP';
+      case 'stix-bundler': return 'THREAT INTEL EXPORT';
+      case 'satellite-mesh': return 'SATELLITE & QUANTUM LINK';
+      case 'url-scanner': return 'URL & PHISHING CHECK';
+      case 'osint-inspector': return 'IP & DOMAIN LOOKUP';
+      case 'hash-forensics': return 'FILE HASH CHECK';
+      case 'deepfake-detection': return 'DEEPFAKE MEDIA CHECK';
+      case 'cve-database': return 'VULNERABILITY DATABASE';
+      case 'email-breach': return 'EMAIL BREACH CHECK';
+      case 'siem-incidents': return 'INCIDENTS & TRIAGE';
+      case 'ai-soc-swarm': return 'AI AGENT SWARM';
+      case 'pqc-audit': return 'QUANTUM READINESS';
+      case 'compliance-settings': return 'PRIVACY & COMPLIANCE';
       default: return 'SECURITY WORKSTATION';
     }
   };
@@ -721,6 +725,7 @@ export default function Dashboard({
           onQuickSearch={handleGlobalSearch}
           onStartInvestigation={() => setShowQuickInvestigationModal(true)}
           onNewIncident={() => setShowNewIncidentModal(true)}
+          onOpenGuide={() => setShowGuide(true)}
           currentTitle={getTabTitle(activeTab)}
         />
 
@@ -918,10 +923,18 @@ export default function Dashboard({
         onLaunchInvestigation={handleLaunchModalInvestigation}
       />
 
-      {/* 5. SOC Terminal Shell Drawer */}
+      {/* 5. Quick Guide Modal */}
+      <HelpGuideModal
+        isOpen={showGuide}
+        onClose={() => setShowGuide(false)}
+        activeTab={activeTab}
+        onNavigate={(tab) => setActiveTab(tab as NavigationTab)}
+      />
+
+      {/* 6. Command Line Drawer */}
       {showTerminal && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-5xl mx-auto mb-3 px-3">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-xs" onClick={() => setShowTerminal(false)}>
+          <div className="w-full max-w-5xl mx-auto mb-3 px-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-end mb-1">
               <button
                 onClick={() => setShowTerminal(false)}

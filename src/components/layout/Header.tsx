@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Search, Terminal as TerminalIcon, Sun, Moon, Shield, Plus,
-  Menu, X, Bell, User as UserIcon, Check, ChevronDown
+  Menu, X, Bell, User as UserIcon, Check, ChevronDown, CircleHelp
 } from 'lucide-react';
 import { User } from '../../types';
 import { useTheme } from '../ThemeProvider';
@@ -13,6 +13,7 @@ interface HeaderProps {
   onQuickSearch: (query: string) => void;
   onStartInvestigation: () => void;
   onNewIncident: () => void;
+  onOpenGuide: () => void;
   currentTitle: string;
 }
 
@@ -23,6 +24,7 @@ export default function Header({
   onQuickSearch,
   onStartInvestigation,
   onNewIncident,
+  onOpenGuide,
   currentTitle
 }: HeaderProps) {
   const { theme, toggleTheme } = useTheme();
@@ -107,11 +109,22 @@ export default function Header({
           </span>
         </div>
 
+        {/* Quick Guide */}
+        <button
+          onClick={onOpenGuide}
+          className="px-2 py-1.5 rounded-md bg-[#161616] border border-[#393939] text-slate-300 hover:text-white hover:border-blue-500/50 transition-colors flex items-center gap-1.5"
+          title="How to use this page (Guide)"
+          aria-label="Open quick guide"
+        >
+          <CircleHelp className="w-4 h-4 text-blue-400" />
+          <span className="hidden lg:inline font-sans text-xs">Guide</span>
+        </button>
+
         {/* Terminal Toggle */}
         <button
           onClick={onToggleTerminal}
           className="p-1.5 rounded-md bg-[#161616] border border-[#393939] text-slate-400 hover:text-white hover:border-blue-500/50 transition-colors"
-          title="Toggle SOC Terminal (Ctrl + `)"
+          title="Toggle command line (Ctrl + `)"
         >
           <TerminalIcon className="w-4 h-4 text-cyan-400" />
         </button>

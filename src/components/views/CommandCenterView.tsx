@@ -92,17 +92,17 @@ export default function CommandCenterView({
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">
-              Active Security Workstation • Operational
+              Console online
             </span>
             <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-blue-500/10 text-blue-300 border border-blue-500/30">
-              STIX 3.0 ARMED
+              Audit ready
             </span>
           </div>
           <h1 className="text-lg sm:text-xl font-bold font-display uppercase tracking-wider text-white mt-1">
             CyberGuard Command Center
           </h1>
           <p className="text-xs text-slate-400 font-sans mt-0.5">
-            Real-time deterministic threat intelligence, vulnerability correlation, and forensic case operations.
+            Check suspicious links, files, emails and incidents from one place. Each result shows the rule behind it.
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export default function CommandCenterView({
       {/* Row 1: Executive Metric Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <MetricCard
-          label="Identified Threat Findings"
+          label="Threat findings"
           value={metrics.threatFindings}
           subValue={`${metrics.criticalFindings} Critical`}
           trend="+3 new in session"
@@ -145,7 +145,7 @@ export default function CommandCenterView({
           onClick={() => onNavigateTab('threat-radar')}
         />
         <MetricCard
-          label="Active SIEM Incidents"
+          label="Open incident cases"
           value={metrics.openIncidentsCount}
           subValue={`${metrics.p1Count} P1 Critical`}
           trend="2 Investigating, 1 Mitigated"
@@ -155,20 +155,20 @@ export default function CommandCenterView({
           onClick={() => onNavigateTab('siem-incidents')}
         />
         <MetricCard
-          label="NVD Vulnerability Index"
+          label="Vulnerability records"
           value={metrics.cveIndexRecords}
           subValue="NIST NVD v2.0"
-          trend="Sync Active (FIPS 140-3)"
+          trend="Database synced"
           trendType="positive"
           icon={Database}
           accentColor="cyan"
           onClick={() => onNavigateTab('cve-database')}
         />
         <MetricCard
-          label="Forensic Investigations"
+          label="Checks run this session"
           value={metrics.totalInvestigations}
-          subValue="Zero-Retention RAM"
-          trend="100% Deterministic & Auditable"
+          subValue="Not stored after the check"
+          trend="Rule based and auditable"
           trendType="neutral"
           icon={ShieldCheck}
           accentColor="blue"
@@ -185,10 +185,10 @@ export default function CommandCenterView({
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-white flex items-center gap-2">
-                  <span>Security Posture & Finding Breakdown</span>
+                  <span>Findings by Severity</span>
                 </h3>
                 <span className="text-[11px] text-slate-400 font-sans">
-                  Severity distribution across active investigation assets & monitored indicators
+                  How many findings are critical, high, medium or clean.
                 </span>
               </div>
               <span className="text-xs font-mono text-slate-400">
@@ -250,10 +250,10 @@ export default function CommandCenterView({
           {/* Quick Investigation Launchpad */}
           <div className="command-card p-4 space-y-3">
             <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-white">
-              Deterministic 1-Click Investigation Presets
+              Try a Sample Check
             </h3>
             <p className="text-xs text-slate-400 font-sans -mt-1">
-              Test CyberGuard's real deterministic engines instantly with auditable security benchmarks:
+              Each button runs a real scan with example data so you can see how the tool works.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
@@ -262,7 +262,7 @@ export default function CommandCenterView({
                 className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-blue-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-blue-400">
-                  <span>Phishing URL Audit</span>
+                  <span>Check a phishing link</span>
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
                 <div className="text-[11px] text-slate-300 font-sans mt-1 truncate">
@@ -276,7 +276,7 @@ export default function CommandCenterView({
                 className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-amber-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-400">
-                  <span>Malware Hash Forensics</span>
+                  <span>Check a file hash</span>
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
                 <div className="text-[11px] text-slate-300 font-sans mt-1 truncate">
@@ -290,7 +290,7 @@ export default function CommandCenterView({
                 className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-cyan-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-cyan-400">
-                  <span>NIST CVE Search</span>
+                  <span>Look up a vulnerability</span>
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
                 <div className="text-[11px] text-slate-300 font-sans mt-1 truncate">
@@ -310,7 +310,7 @@ export default function CommandCenterView({
                 <div className="text-[11px] text-slate-300 font-sans mt-1 truncate">
                   usxr@yahoo.com (Leaked)
                 </div>
-                <span className="text-[9px] font-mono text-slate-500 block mt-0.5">HIBP & Deterministic DB</span>
+                <span className="text-[9px] font-mono text-slate-500 block mt-0.5">Known breach records</span>
               </button>
 
               <button
@@ -324,7 +324,7 @@ export default function CommandCenterView({
                 <div className="text-[11px] text-slate-300 font-sans mt-1 truncate">
                   executive_stream.mp4
                 </div>
-                <span className="text-[9px] font-mono text-slate-500 block mt-0.5">rPPG Pulse & FFT Anomaly</span>
+                <span className="text-[9px] font-mono text-slate-500 block mt-0.5">AI media signals</span>
               </button>
 
               <button
@@ -332,7 +332,7 @@ export default function CommandCenterView({
                 className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-slate-600/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-300">
-                  <span>OASIS STIX 3.0 Export</span>
+                  <span>Export a STIX bundle</span>
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
                 <div className="text-[11px] text-slate-300 font-sans mt-1 truncate">
@@ -350,7 +350,7 @@ export default function CommandCenterView({
           <div className="command-card p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-white flex items-center gap-2">
-                <span>Active SIEM Cases</span>
+                <span>Open Cases</span>
                 <span className="text-[9px] px-1.5 py-0.2 rounded bg-red-500/20 text-red-400 border border-red-500/30">
                   {incidents.length}
                 </span>
@@ -359,7 +359,7 @@ export default function CommandCenterView({
                 onClick={() => onNavigateTab('siem-incidents')}
                 className="text-[10px] font-mono text-blue-400 hover:text-blue-300 transition-colors"
               >
-                View Matrix →
+                View all →
               </button>
             </div>
 
@@ -389,7 +389,7 @@ export default function CommandCenterView({
           {/* Engine & Provider Status Matrix */}
           <div className="command-card p-4 space-y-3 font-mono text-[11px]">
             <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-white">
-              Integration & Feed Health
+              Data Sources
             </h3>
 
             <div className="space-y-2 text-slate-300">

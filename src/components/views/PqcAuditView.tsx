@@ -43,7 +43,7 @@ export default function PqcAuditView({
       {/* Header Banner */}
       <div className="command-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="w-8 h-8 rounded bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
               <Atom className="w-4 h-4" />
             </div>
@@ -139,7 +139,7 @@ export default function PqcAuditView({
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Audited Cryptographic Algorithms:</span>
                   {pqcResult.ciphers.map((c, idx) => (
-                    <div key={idx} className="p-2 rounded bg-[#262626] border border-[#393939] flex items-center justify-between text-xs font-mono">
+                    <div key={idx} className="p-2 rounded bg-[#262626] border border-[#393939] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                       <div>
                         <span className="font-bold text-white block">{c.name}</span>
                         <span className="text-[10px] text-slate-400">{c.nistStandard}</span>

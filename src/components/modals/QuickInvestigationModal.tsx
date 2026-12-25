@@ -3,6 +3,7 @@ import {
   X, Search, Globe, FileCode, Database, Mail, Video, ArrowRight 
 } from 'lucide-react';
 import { NavigationTab } from '../layout/Sidebar';
+import { useEscapeKey } from '../../lib/useEscapeKey';
 
 interface QuickInvestigationModalProps {
   isOpen: boolean;
@@ -17,6 +18,8 @@ export default function QuickInvestigationModal({
 }: QuickInvestigationModalProps) {
   const [targetType, setTargetType] = useState<'url' | 'hash' | 'cve' | 'email' | 'deepfake'>('url');
   const [targetValue, setTargetValue] = useState('');
+
+  useEscapeKey(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -33,15 +36,15 @@ export default function QuickInvestigationModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-[#262626] border border-[#393939] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative">
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="quick-inv-title">
+      <div className="bg-[#262626] border border-[#393939] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-[#393939] pb-3">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
               <Search className="w-4 h-4" />
             </div>
-            <h3 className="font-display font-bold text-sm uppercase tracking-wider text-white">
-              Launch Security Investigation
+            <h3 id="quick-inv-title" className="font-display font-bold text-sm uppercase tracking-wider text-white">
+              Start a Check
             </h3>
           </div>
 

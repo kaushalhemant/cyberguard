@@ -5,6 +5,7 @@ import {
   ChevronLeft, ChevronRight, CheckCircle2, Lock, Sparkles, Sliders
 } from 'lucide-react';
 import { SocIncident } from '../../types';
+import { TOOL_INDEX } from '../../lib/viewGuide';
 
 export type NavigationTab = 
   | 'command-center'
@@ -42,6 +43,7 @@ interface NavGroup {
     badge?: string | number;
     badgeColor?: string;
     isAi?: boolean;
+    hint?: string;
   }[];
 }
 
@@ -56,58 +58,46 @@ export default function Sidebar({
 }: SidebarProps) {
   const openIncidentsCount = incidents.filter(i => i.status === 'new' || i.status === 'investigating').length;
 
-  const navGroups: NavGroup[] = [
-    {
-      label: 'Command',
-      items: [
-        { id: 'command-center', label: 'Command Center', icon: LayoutDashboard }
-      ]
-    },
-    {
-      label: 'Threat Intelligence',
-      items: [
-        { id: 'threat-radar', label: 'Global Threat Radar', icon: Radio },
-        { id: 'stix-bundler', label: 'STIX 2.1/3.0 Bundler', icon: FileText },
-        { id: 'satellite-mesh', label: 'LEO Satellite & QKD', icon: Satellite }
-      ]
-    },
-    {
-      label: 'Detection & Forensics',
-      items: [
-        { id: 'url-scanner', label: 'URL & Phishing Scanner', icon: Globe },
-        { id: 'osint-inspector', label: 'OSINT IP & Domain', icon: Globe },
-        { id: 'hash-forensics', label: 'Malware Hash & Binary', icon: FileCode },
-        { id: 'deepfake-detection', label: 'Neural Deepfake Lab', icon: Video, isAi: true, badge: 'AI', badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/40' }
-      ]
-    },
-    {
-      label: 'Vulnerability & Exposure',
-      items: [
-        { id: 'cve-database', label: 'NIST NVD CVE Database', icon: Database },
-        { id: 'email-breach', label: 'Exposure & Breach Auditor', icon: Mail }
-      ]
-    },
-    {
-      label: 'Operations & Cases',
-      items: [
-        { 
-          id: 'siem-incidents', 
-          label: 'SIEM Incidents & Triage', 
-          icon: AlertOctagon, 
-          badge: openIncidentsCount > 0 ? openIncidentsCount : undefined,
-          badgeColor: 'bg-red-500/20 text-red-400 border-red-500/40'
-        },
-        { id: 'ai-soc-swarm', label: 'Autonomous AI Swarm', icon: Bot, isAi: true, badge: 'OFFLINE', badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30' },
-        { id: 'pqc-audit', label: 'Post-Quantum (PQC)', icon: Lock }
-      ]
-    },
-    {
-      label: 'Governance & Trust',
-      items: [
-        { id: 'compliance-settings', label: 'Compliance & Data Rights', icon: Sliders }
-      ]
-    }
-  ];
+  const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+    'command-center': LayoutDashboard,
+    'threat-radar': Radio,
+    'stix-bundler': FileText,
+    'satellite-mesh': Satellite,
+    'url-scanner': Globe,
+    'osint-inspector': Globe,
+    'hash-forensics': FileCode,
+    'deepfake-detection': Video,
+    'cve-database': Database,
+    'email-breach': Mail,
+    'siem-incidents': AlertOctagon,
+    'ai-soc-swarm': Bot,
+    'pqc-audit': Lock,
+    'compliance-settings': Sliders
+  };
+
+  const navGroups: NavGroup[] = TOOL_INDEX.map(group => ({
+    label: group.label,
+    items: group.items.map(item => {
+      const entry: NavGroup['items'][number] = {
+        id: item.id as NavigationTab,
+        label: item.label,
+        hint: item.hint,
+        icon: ICONS[item.id] || LayoutDashboard,
+        isAi: item.id === 'deepfake-detection' || item.id === 'ai-soc-swarm'
+      };
+      if (item.id === 'deepfake-detection') {
+        entry.badge = 'AI';
+        entry.badgeColor = 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+      } else if (item.id === 'ai-soc-swarm') {
+        entry.badge = 'OFFLINE';
+        entry.badgeColor = 'bg-amber-500/10 text-amber-400 border-amber-500/30';
+      } else if (item.id === 'siem-incidents' && openIncidentsCount > 0) {
+        entry.badge = openIncidentsCount;
+        entry.badgeColor = 'bg-red-500/20 text-red-400 border-red-500/40';
+      }
+      return entry;
+    })
+  }));
 
   const handleNavClick = (tabId: NavigationTab) => {
     onSelectTab(tabId);
@@ -154,7 +144,7 @@ export default function Sidebar({
                   </span>
                 </div>
                 <span className="text-[10px] text-slate-400 font-mono tracking-tight truncate">
-                  Honest Security Hub
+                  Security Console
                 </span>
               </div>
             )}
@@ -194,7 +184,7 @@ export default function Sidebar({
                         ? 'bg-blue-600/15 text-blue-300 border border-blue-500/40 font-semibold' 
                         : 'text-slate-400 hover:text-slate-200 hover:bg-[#262626] border border-transparent'
                     }`}
-                    title={collapsed ? item.label : undefined}
+                    title={item.hint ? (collapsed ? `${item.label} — ${item.hint}` : item.hint) : item.label}
                   >
                     <Icon className={`w-4 h-4 shrink-0 transition-colors ${
                       isActive 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, AlertOctagon, ShieldAlert, Plus, Check } from 'lucide-react';
 import { SocIncident } from '../../types';
+import { useEscapeKey } from '../../lib/useEscapeKey';
 
 interface NewIncidentModalProps {
   isOpen: boolean;
@@ -26,6 +27,8 @@ export default function NewIncidentModal({
   const [note, setNote] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  useEscapeKey(isOpen, onClose);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -49,15 +52,15 @@ export default function NewIncidentModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-[#262626] border border-[#393939] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative">
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="new-incident-title">
+      <div className="bg-[#262626] border border-[#393939] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-[#393939] pb-3">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400">
               <AlertOctagon className="w-4 h-4" />
             </div>
-            <h3 className="font-display font-bold text-sm uppercase tracking-wider text-white">
-              Create New SIEM Incident Case
+            <h3 id="new-incident-title" className="font-display font-bold text-sm uppercase tracking-wider text-white">
+              Create New Incident Case
             </h3>
           </div>
 

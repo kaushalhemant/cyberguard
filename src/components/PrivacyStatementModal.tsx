@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Shield, Lock, Trash2, CheckCircle2, AlertTriangle, Eye, Server } from 'lucide-react';
+import { useEscapeKey } from '../lib/useEscapeKey';
 
 interface PrivacyStatementModalProps {
   isOpen: boolean;
@@ -20,6 +21,8 @@ export default function PrivacyStatementModal({
   const [isWiping, setIsWiping] = useState(false);
   const [wipeSuccess, setWipeSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEscapeKey(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -42,9 +45,10 @@ export default function PrivacyStatementModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-[#0D0D0D]/90 z-50 flex items-center justify-center p-4 overflow-y-auto font-sans">
+    <div className="fixed inset-0 bg-[#0D0D0D]/90 z-50 flex items-center justify-center p-4 overflow-y-auto font-sans" onClick={onClose} role="dialog" aria-modal="true" aria-label="Privacy statement">
       <div 
         id="privacy-statement-modal"
+        onClick={(e) => e.stopPropagation()}
         className="bg-[#161616] border border-[#525252] rounded-sm p-6 max-w-2xl w-full text-[#F4F4F4] relative overflow-y-auto max-h-[90vh] space-y-4"
       >
         {/* Close Button */}
