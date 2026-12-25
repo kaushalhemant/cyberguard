@@ -142,19 +142,19 @@ export default function DeepfakeDetectionView({
           <span className="text-[10px] font-mono text-slate-400 uppercase">Presets:</span>
           <button
             onClick={() => onAnalyzeSample('synthetic_executive_stream.mp4', 'video')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
           >
             🚨 Synthetic Stream (Deepfake)
           </button>
           <button
             onClick={() => onAnalyzeSample('cloned_executive_voice.mp3', 'audio')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-amber-500/30 text-amber-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-amber-500/30 text-amber-300 text-[10px] font-mono transition-colors"
           >
             🎙️ Voice Clone Note
           </button>
           <button
             onClick={() => onAnalyzeSample('authentic_press_conference.png', 'image')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
           >
             🟢 Authentic Camera Capture
           </button>
@@ -182,7 +182,7 @@ export default function DeepfakeDetectionView({
                 className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
                   dragActive 
                     ? 'border-purple-500 bg-purple-500/10' 
-                    : 'border-[#1E2B42] hover:border-purple-500/50 hover:bg-[#111A2E]'
+                    : 'border-[#474747] hover:border-purple-500/50 hover:bg-[#262626]'
                 }`}
               >
                 <div className="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-3">
@@ -197,16 +197,16 @@ export default function DeepfakeDetectionView({
 
                 <button
                   type="button"
-                  className="mt-4 px-3 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-sans text-xs font-semibold shadow-[0_0_12px_rgba(168,85,247,0.3)] transition-colors pointer-events-none"
+                  className="mt-4 px-3 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-sans text-xs font-semibold transition-colors pointer-events-none"
                 >
                   Choose Media File
                 </button>
               </div>
             ) : (
               /* Selected File Preview Card */
-              <div className="bg-[#101726] border border-purple-500/40 rounded-lg p-3.5 space-y-3">
+              <div className="bg-[#262626] border border-purple-500/40 rounded-lg p-3.5 space-y-3">
                 {/* Live Preview Element */}
-                <div className="rounded-md bg-[#090D14] border border-[#1C273C] p-2 flex items-center justify-center max-h-56 overflow-hidden">
+                <div className="rounded-md bg-[#0D0D0D] border border-[#393939] p-2 flex items-center justify-center max-h-56 overflow-hidden">
                   {fileType === 'image' && filePreview && (
                     <img 
                       src={filePreview} 
@@ -254,7 +254,7 @@ export default function DeepfakeDetectionView({
                 <div className="flex items-center gap-2 pt-1">
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex-1 py-1.5 px-2 rounded bg-[#162136] hover:bg-[#1E2D48] text-slate-300 text-xs font-mono text-center border border-[#202E48] transition-colors"
+                    className="flex-1 py-1.5 px-2 rounded bg-[#2C2C2C] hover:bg-[#474747] text-slate-300 text-xs font-mono text-center border border-[#525252] transition-colors"
                   >
                     Replace File
                   </button>
@@ -305,7 +305,7 @@ export default function DeepfakeDetectionView({
               className={`w-full py-2.5 px-4 rounded-md font-sans text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                 !selectedFile || loading
                   ? 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
-                  : 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)] cursor-pointer'
+                  : 'bg-blue-600 hover:bg-blue-500 text-white cursor-pointer'
               }`}
             >
               {loading ? (
@@ -347,7 +347,7 @@ export default function DeepfakeDetectionView({
             <div className="space-y-4">
               {/* Verdict Summary Card */}
               <div className="command-card p-4 space-y-3 border-purple-500/30">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C273C] pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#393939] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono text-slate-400 uppercase">Analysis Target:</span>
@@ -395,14 +395,14 @@ export default function DeepfakeDetectionView({
                         {currentResult.syntheticConfidence}% CONFIDENCE
                       </span>
                     </div>
-                    <div className="w-full h-2.5 bg-[#090D14] border border-[#1C273C] rounded-full overflow-hidden flex">
+                    <div className="w-full h-2.5 bg-[#0D0D0D] border border-[#393939] rounded-full overflow-hidden flex">
                       <div 
                         className={`h-full transition-all duration-500 ${
                           currentResult.syntheticConfidence > 70 
-                            ? 'bg-gradient-to-r from-red-600 to-red-400 shadow-[0_0_10px_#EF4444]' 
+                            ? 'bg-red-500' 
                             : (currentResult.syntheticConfidence > 30 
-                              ? 'bg-gradient-to-r from-amber-600 to-amber-400' 
-                              : 'bg-gradient-to-r from-emerald-600 to-emerald-400')
+                              ? 'bg-amber-500' 
+                              : 'bg-emerald-500')
                         }`}
                         style={{ width: `${Math.max(currentResult.syntheticConfidence, 5)}%` }}
                       />
@@ -412,7 +412,7 @@ export default function DeepfakeDetectionView({
 
                 {/* Key Forensic Indicator Badges */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-[10px]">
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">FFT Spectral Anomaly</span>
                     <span className={`font-bold text-xs ${
                       currentResult.spectralAnomalyScore !== null 
@@ -422,7 +422,7 @@ export default function DeepfakeDetectionView({
                       {currentResult.spectralAnomalyScore !== null ? `${currentResult.spectralAnomalyScore}%` : 'N/A (No Model)'}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">rPPG Biometric Pulse</span>
                     <span className={`font-bold text-xs ${
                       currentResult.rppgPulseDetected !== null
@@ -434,13 +434,13 @@ export default function DeepfakeDetectionView({
                         : 'N/A (No Pulse Model)'}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Format Detected</span>
                     <span className="font-bold text-xs text-cyan-400">
                       {currentResult.detectedFormat || currentResult.mediaType.toUpperCase()}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Entropy</span>
                     <span className="font-bold text-xs text-purple-300">
                       {currentResult.entropy !== undefined ? `${currentResult.entropy.toFixed(2)} / 8.0` : 'N/A'}
@@ -450,7 +450,7 @@ export default function DeepfakeDetectionView({
 
                 {/* File Hash & Entropy details if available */}
                 {(currentResult.sha256Hash || currentResult.fileSizeBytes) && (
-                  <div className="bg-[#090D15] border border-[#1C273C] rounded p-2.5 font-mono text-[10px] space-y-1 text-slate-300">
+                  <div className="bg-[#0D0D0D] border border-[#393939] rounded p-2.5 font-mono text-[10px] space-y-1 text-slate-300">
                     {currentResult.fileSizeBytes && (
                       <div className="flex justify-between">
                         <span className="text-slate-400">Payload File Size:</span>
@@ -485,7 +485,7 @@ export default function DeepfakeDetectionView({
                   </h4>
                   <ul className="space-y-1.5 text-xs font-sans text-slate-300">
                     {currentResult.redFlags.map((flag, idx) => (
-                      <li key={idx} className="flex items-start gap-2 bg-[#101726] border border-[#1C273C] p-2 rounded">
+                      <li key={idx} className="flex items-start gap-2 bg-[#262626] border border-[#393939] p-2 rounded">
                         <span className="text-red-400 font-mono font-bold">•</span>
                         <span>{flag}</span>
                       </li>
@@ -499,19 +499,19 @@ export default function DeepfakeDetectionView({
                 <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-white">
                   Deterministic Biometric & Spectral Evidence Table
                 </h4>
-                <div className="overflow-x-auto rounded border border-[#1C273C]">
+                <div className="overflow-x-auto rounded border border-[#393939]">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="bg-[#101728] border-b border-[#1C273C] text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      <tr className="bg-[#262626] border-b border-[#393939] text-[10px] font-mono uppercase tracking-wider text-slate-400">
                         <th className="py-2 px-3">Metric</th>
                         <th className="py-2 px-3">Measured Telemetry</th>
                         <th className="py-2 px-3">Natural Baseline</th>
                         <th className="py-2 px-3 text-right">Verdict</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#1C273C]/60 font-sans">
+                    <tbody className="divide-y divide-[#393939]/60 font-sans">
                       {currentResult.forensicEvidence.map((ev, idx) => (
-                        <tr key={idx} className="hover:bg-[#131D31] transition-colors">
+                        <tr key={idx} className="hover:bg-[#262626] transition-colors">
                           <td className="py-2 px-3 font-medium text-slate-200">
                             {ev.metric}
                           </td>

@@ -33,21 +33,21 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
     const filledStr = '█'.repeat(filledBlocks);
     const emptyStr = '░'.repeat(emptyBlocks);
 
-    let colorClass = 'text-[#00E676]';
+    let colorClass = 'text-[#42BE65]';
     let label = 'VERIFIED / LOW';
     if (score >= 75) {
-      colorClass = 'text-[#FF334B]';
+      colorClass = 'text-[#FA4D56]';
       label = 'CRITICAL THREAT';
     } else if (score >= 50) {
-      colorClass = 'text-[#FF9900]';
+      colorClass = 'text-[#FF832B]';
       label = 'HIGH RISK';
     } else if (score >= 25) {
-      colorClass = 'text-[#E0C000]';
+      colorClass = 'text-[#F1C21B]';
       label = 'MEDIUM HAZARD';
     }
 
     return (
-      <div className="font-mono text-xs flex flex-wrap items-center gap-3 bg-[#090D14] p-3 border border-[#263147] rounded-sm">
+      <div className="font-mono text-xs flex flex-wrap items-center gap-3 bg-[#0D0D0D] p-3 border border-[#525252] rounded-sm">
         <span className={colorClass}>[{filledStr}{emptyStr}]</span>
         <span className={`font-bold uppercase tracking-wider ${colorClass}`}>
           SCORE: {score}/100 • {label}
@@ -57,7 +57,7 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
   };
 
   return (
-    <div className="space-y-4 text-[#ECEFF4] font-sans print:bg-white print:text-black">
+    <div className="space-y-4 text-[#F4F4F4] font-sans print:bg-white print:text-black">
       
       {/* ACTION TOOLBAR */}
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3 print:hidden">
@@ -65,7 +65,7 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
           onClick={onBack}
           className="btn-soc px-3 py-1.5 flex items-center gap-1 text-xs"
         >
-          <ChevronLeft className="w-4 h-4 text-[#00E5FF]" />
+          <ChevronLeft className="w-4 h-4 text-[#78A9FF]" />
           <span>RETURN TO WORKSTATION</span>
         </button>
         <div className="flex items-center gap-2">
@@ -90,9 +90,9 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
       <div id="cyberguard-printable-report" className="soc-panel p-6 sm:p-8 space-y-6 print:border-none print:shadow-none print:p-0">
         
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#263147] pb-4 print:border-black">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#525252] pb-4 print:border-black">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#181F2E] border border-[#263147] rounded-sm flex items-center justify-center text-[#00E5FF] shrink-0">
+            <div className="w-10 h-10 bg-[#2C2C2C] border border-[#525252] rounded-sm flex items-center justify-center text-[#78A9FF] shrink-0">
               <Shield className="w-5 h-5" />
             </div>
             <div>
@@ -103,16 +103,16 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
                   ? 'CyberGuard Visual Artifact Briefing' 
                   : 'CyberGuard Email Breach Briefing'}
               </h2>
-              <p className="text-xs font-mono text-[#7E8B9B]">
+              <p className="text-xs font-mono text-[#A8A8A8]">
                 ID: SEC-{scan.id.substring(0, 10).toUpperCase()} | COMPILED: {new Date(scan.timestamp).toLocaleString()}
               </p>
             </div>
           </div>
           <div className="text-left sm:text-right font-mono text-xs">
-            <span className="text-[10px] uppercase text-[#7E8B9B] block font-bold">
+            <span className="text-[10px] uppercase text-[#A8A8A8] block font-bold">
               {scan.scanType === 'link' ? 'TARGET LINK URL' : scan.scanType === 'image' ? 'TARGET SCREENSHOT FILE' : 'TARGET ENDPOINT EMAIL'}
             </span>
-            <span className="text-[#00E5FF] font-bold break-all">
+            <span className="text-[#78A9FF] font-bold break-all">
               {scan.scanType === 'link' ? scan.targetLink : scan.scanType === 'image' ? scan.imageFileName : scan.targetEmail}
             </span>
           </div>
@@ -121,21 +121,21 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
         {/* Hazard Risk Meter & AI Executive Summary */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="soc-panel p-4 flex flex-col justify-between space-y-3 font-mono">
-            <span className="text-[10px] uppercase text-[#7E8B9B] font-bold block">
+            <span className="text-[10px] uppercase text-[#A8A8A8] font-bold block">
               Threat Exposure Rating
             </span>
             {renderBitDensityMeter(scan.riskScore)}
-            <div className="pt-2 border-t border-[#263147] text-[10px] text-[#7E8B9B]">
+            <div className="pt-2 border-t border-[#525252] text-[10px] text-[#A8A8A8]">
               Calculated via CyberGuard Rule-Based Forensic Engine
             </div>
           </div>
 
           <div className="soc-panel p-4 md:col-span-2 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#00E5FF] font-mono uppercase">
-              <ShieldCheck className="w-4 h-4 text-[#00E5FF]" />
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#78A9FF] font-mono uppercase">
+              <ShieldCheck className="w-4 h-4 text-[#78A9FF]" />
               <span>Executive Forensic Summary</span>
             </div>
-            <div className="text-xs text-[#ECEFF4] leading-relaxed font-mono whitespace-pre-wrap">
+            <div className="text-xs text-[#F4F4F4] leading-relaxed font-mono whitespace-pre-wrap">
               {scan.forensicSummary || scan.aiSummary || 'Forensic analysis completed.'}
             </div>
           </div>
@@ -143,8 +143,8 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
 
         {/* Breach Leak Instances or URL Threat Flags */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#7E8B9B] font-mono uppercase">
-            <AlertTriangle className="w-4 h-4 text-[#FF9900]" />
+          <div className="flex items-center gap-2 text-xs font-bold text-[#A8A8A8] font-mono uppercase">
+            <AlertTriangle className="w-4 h-4 text-[#FF832B]" />
             <span>
               {scan.scanType === 'link' 
                 ? `Malicious URL Indicators (${scan.detectedThreats?.length || 0})` 
@@ -157,17 +157,17 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
           {scan.scanType === 'email' && scan.breaches.length > 0 && (
             <div className="space-y-3 font-mono">
               {scan.breaches.map((b) => (
-                <div key={b.id} className="border border-[#263147] bg-[#090D14] p-4 rounded-sm space-y-2 text-xs">
+                <div key={b.id} className="border border-[#525252] bg-[#0D0D0D] p-4 rounded-sm space-y-2 text-xs">
                   <div className="flex items-center justify-between">
                     <strong className="text-white text-sm">{b.Title} ({b.Domain})</strong>
                     <span className={`status-chip ${b.severity === 'critical' ? 'status-chip-critical' : 'status-chip-high'}`}>
                       {b.severity}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#7E8B9B] leading-relaxed">{b.Description}</p>
+                  <p className="text-[11px] text-[#A8A8A8] leading-relaxed">{b.Description}</p>
                   <div className="flex flex-wrap gap-1 pt-1">
                     {b.DataClasses.map((item, idx) => (
-                      <span key={idx} className="bg-[#181F2E] border border-[#263147] text-[#00E5FF] text-[10px] px-2 py-0.5">
+                      <span key={idx} className="bg-[#2C2C2C] border border-[#525252] text-[#78A9FF] text-[10px] px-2 py-0.5">
                         {item}
                       </span>
                     ))}
@@ -180,9 +180,9 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
           {scan.scanType !== 'email' && scan.detectedThreats && scan.detectedThreats.length > 0 && (
             <div className="space-y-2 font-mono text-xs">
               {scan.detectedThreats.map((threat, idx) => (
-                <div key={idx} className="border border-[#263147] bg-[#090D14] p-3 rounded-sm flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 bg-[#00E5FF] shrink-0"></div>
-                  <span className="text-[#ECEFF4]">{threat}</span>
+                <div key={idx} className="border border-[#525252] bg-[#0D0D0D] p-3 rounded-sm flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 bg-[#78A9FF] shrink-0"></div>
+                  <span className="text-[#F4F4F4]">{threat}</span>
                 </div>
               ))}
             </div>
@@ -191,46 +191,46 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
 
         {/* Countermeasures Section */}
         <div className="soc-panel p-4 space-y-3 font-mono text-xs">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#00E5FF] uppercase border-b border-[#263147] pb-2">
-            <CheckSquare className="w-4 h-4 text-[#00E5FF]" />
+          <div className="flex items-center gap-2 text-xs font-bold text-[#78A9FF] uppercase border-b border-[#525252] pb-2">
+            <CheckSquare className="w-4 h-4 text-[#78A9FF]" />
             <span>Actionable Security Countermeasures</span>
           </div>
 
-          <ul className="space-y-2 text-[11px] text-[#ECEFF4]">
+          <ul className="space-y-2 text-[11px] text-[#F4F4F4]">
             {scan.scanType === 'link' ? (
               <>
                 <li className="flex items-start gap-2">
-                  <span className="text-[#00E5FF] font-bold">1.</span>
+                  <span className="text-[#78A9FF] font-bold">1.</span>
                   <span><strong>Do Not Authorize Session:</strong> Never type master passwords or MFA passcodes on suspicious domains.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-[#00E5FF] font-bold">2.</span>
+                  <span className="text-[#78A9FF] font-bold">2.</span>
                   <span><strong>Inspect Host Domain:</strong> Manually confirm character spelling in browser address bar.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-[#00E5FF] font-bold">3.</span>
+                  <span className="text-[#78A9FF] font-bold">3.</span>
                   <span><strong>Deploy Private Sandbox:</strong> Test unknown links inside disposable browser containers.</span>
                 </li>
               </>
             ) : scan.scanType === 'image' ? (
               <>
                 <li className="flex items-start gap-2">
-                  <span className="text-[#00E5FF] font-bold">1.</span>
+                  <span className="text-[#78A9FF] font-bold">1.</span>
                   <span><strong>Avoid Unknown QR Links:</strong> Do not scan embedded QR codes from unsolicited attachments.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-[#00E5FF] font-bold">2.</span>
+                  <span className="text-[#78A9FF] font-bold">2.</span>
                   <span><strong>Verify Billing Invoices:</strong> Confirm emergency payment requests directly with vendor accounting.</span>
                 </li>
               </>
             ) : (
               <>
                 <li className="flex items-start gap-2">
-                  <span className="text-[#00E5FF] font-bold">1.</span>
+                  <span className="text-[#78A9FF] font-bold">1.</span>
                   <span><strong>Enforce Password Vaults:</strong> Rotate compromised credentials using dedicated password managers.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-[#00E5FF] font-bold">2.</span>
+                  <span className="text-[#78A9FF] font-bold">2.</span>
                   <span><strong>Hardware MFA Keys:</strong> Migrate from SMS OTP to hardware-based FIDO2 authenticators.</span>
                 </li>
               </>
@@ -239,14 +239,14 @@ export default function ReportView({ scan, onBack }: ReportViewProps) {
         </div>
 
         {/* 2030 Post-Quantum Cryptographic Attestation Block */}
-        <div className="soc-panel p-3 border border-[#A855F7]/30 bg-[#131B2A] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono text-[#8392A5]">
+        <div className="soc-panel p-3 border border-[#BE95FF]/30 bg-[#262626] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono text-[#A8A8A8]">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-[#42BE65] animate-pulse"></span>
             <span className="text-white font-bold">2030 PQC ATTESTATION:</span>
-            <span className="text-[#C084FC]">NIST FIPS 203 (ML-KEM-768) & FIPS 204 (ML-DSA-65)</span>
+            <span className="text-[#D4BBFF]">NIST FIPS 203 (ML-KEM-768) & FIPS 204 (ML-DSA-65)</span>
           </div>
           <div className="text-right">
-            <span>BYZANTINE SWARM CONSENSUS: <strong className="text-[#10B981]">VERIFIED (4/4 AGENTS)</strong></span>
+            <span>BYZANTINE SWARM CONSENSUS: <strong className="text-[#42BE65]">VERIFIED (4/4 AGENTS)</strong></span>
           </div>
         </div>
 

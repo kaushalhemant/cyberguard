@@ -88,7 +88,7 @@ export default function StixBundlerView({
                   value={targetInput}
                   onChange={(e) => setTargetInput(e.target.value)}
                   placeholder="e.g. malicious-c2.org or 185.220.101.5"
-                  className="w-full h-8 px-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
+                  className="w-full h-8 px-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
                 />
               </div>
 
@@ -99,7 +99,7 @@ export default function StixBundlerView({
                 <select
                   value={indicatorType}
                   onChange={(e) => setIndicatorType(e.target.value)}
-                  className="w-full h-8 px-2 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-300 focus:border-blue-500 cursor-pointer"
+                  className="w-full h-8 px-2 bg-[#161616] border border-[#393939] rounded text-xs text-slate-300 focus:border-blue-500 cursor-pointer"
                 >
                   <option value="malicious-activity">malicious-activity</option>
                   <option value="anomalous-activity">anomalous-activity</option>
@@ -111,7 +111,7 @@ export default function StixBundlerView({
               <button
                 type="submit"
                 disabled={!targetInput.trim() || loading}
-                className="w-full py-2.5 px-4 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold font-sans text-xs uppercase tracking-wider transition-all shadow-[0_0_12px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+                className="w-full py-2.5 px-4 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold font-sans text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
               >
                 {loading ? (
                   <>
@@ -127,7 +127,7 @@ export default function StixBundlerView({
               </button>
             </form>
 
-            <div className="text-[10px] font-mono text-slate-400 space-y-1 pt-1 border-t border-[#1C273C]">
+            <div className="text-[10px] font-mono text-slate-400 space-y-1 pt-1 border-t border-[#393939]">
               <div>Objects Generated: <strong className="text-white">Identity, Indicator, Sighting</strong></div>
               <div>Standard: <strong className="text-cyan-400">OASIS STIX v2.1 RFC Compliance</strong></div>
             </div>
@@ -137,7 +137,7 @@ export default function StixBundlerView({
         {/* Right Column: Live STIX Viewer (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
           <div className="command-card p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#1C273C] pb-2.5">
+            <div className="flex items-center justify-between border-b border-[#393939] pb-2.5">
               <span className="font-mono text-xs font-bold text-white uppercase">
                 Compiled STIX JSON Bundle
               </span>
@@ -146,7 +146,7 @@ export default function StixBundlerView({
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={handleCopy}
-                    className="px-2.5 py-1 rounded bg-[#162136] hover:bg-[#1E2D48] text-slate-300 font-mono text-[10px] border border-[#202E48] flex items-center gap-1 transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded bg-[#2C2C2C] hover:bg-[#474747] text-slate-300 font-mono text-[10px] border border-[#525252] flex items-center gap-1 transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                     <span>{copied ? 'Copied' : 'Copy JSON'}</span>
@@ -167,7 +167,7 @@ export default function StixBundlerView({
                 Click "Generate STIX 2.1 / 3.0 Bundle" to compile structured threat intelligence JSON.
               </div>
             ) : (
-              <pre className="p-3 bg-[#090D14] border border-[#1C273C] rounded-md font-mono text-[11px] text-cyan-300 overflow-x-auto max-h-[460px] leading-relaxed">
+              <pre className="p-3 bg-[#0D0D0D] border border-[#393939] rounded-md font-mono text-[11px] text-cyan-300 overflow-x-auto max-h-[460px] leading-relaxed">
                 {JSON.stringify(stixBundle, null, 2)}
               </pre>
             )}

@@ -66,7 +66,8 @@ function performStartupSanityCheck() {
 
 if (process.env.NODE_ENV !== 'test') {
   performStartupSanityCheck();
-  app.listen(PORT, '0.0.0.0', () => {
+  const HOST = process.env.HOST || '127.0.0.1';
+  app.listen(PORT, HOST, () => {
     console.log(`[CyberGuard] Core Threat Engine & UI running on http://localhost:${PORT}`);
     console.log(`[CyberGuard] Deterministic Rule-Based Architecture: 100% AUDITABLE`);
   });

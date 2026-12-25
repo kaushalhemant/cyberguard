@@ -286,33 +286,33 @@ export default function Terminal() {
   };
 
   return (
-    <div className="soc-panel p-4 font-mono flex flex-col h-[360px] border border-[#202D42] shadow-xl">
-      <div className="flex items-center justify-between border-b border-[#202D42] pb-2 mb-2">
+    <div className="soc-panel p-4 font-mono flex flex-col h-[360px] border border-[#393939] shadow-xl">
+      <div className="flex items-center justify-between border-b border-[#393939] pb-2 mb-2">
         <div className="flex items-center gap-2">
-          <TerminalIcon className="w-4 h-4 text-[#00E5FF]" />
-          <span className="text-xs text-[#F0F4F8] font-bold font-display uppercase">CyberGuard 2030 Quantum Shell</span>
+          <TerminalIcon className="w-4 h-4 text-[#78A9FF]" />
+          <span className="text-xs text-[#F4F4F4] font-bold font-display uppercase">CyberGuard 2030 Quantum Shell</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-[9px] text-[#A855F7] font-bold px-1.5 py-0.5 bg-[#A855F7]/15 rounded-xs border border-[#A855F7]/40">FIPS 203</span>
-          <div className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></div>
+          <span className="text-[9px] text-[#BE95FF] font-bold px-1.5 py-0.5 bg-[#BE95FF]/15 rounded-xs border border-[#BE95FF]/40">FIPS 203</span>
+          <div className="w-2 h-2 rounded-full bg-[#42BE65] animate-pulse"></div>
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto space-y-1 pr-1 text-xs leading-relaxed scrollbar-thin">
         {logs.map((log) => (
           <div key={log.id} className="flex items-start gap-2">
-            <span className="text-[#8392A5] text-[10px] select-none pt-0.5">
+            <span className="text-[#A8A8A8] text-[10px] select-none pt-0.5">
               [{log.timestamp}]
             </span>
             <span
               className={
                 log.type === 'command'
-                  ? 'text-[#F0F4F8] font-bold'
+                  ? 'text-[#F4F4F4] font-bold'
                   : log.type === 'error'
-                  ? 'text-[#FF334B]'
+                  ? 'text-[#FA4D56]'
                   : log.type === 'success'
-                  ? 'text-[#10B981] font-medium'
-                  : 'text-[#8392A5]'
+                  ? 'text-[#42BE65] font-medium'
+                  : 'text-[#A8A8A8]'
               }
             >
               {log.text}
@@ -322,15 +322,15 @@ export default function Terminal() {
         <div ref={terminalEndRef} />
       </div>
 
-      <div className="mt-2 border-t border-[#202D42] pt-2 flex items-center gap-2">
-        <span className="text-[#00E5FF] font-bold select-none text-xs">soc@cyberguard-2030:~$</span>
+      <div className="mt-2 border-t border-[#393939] pt-2 flex items-center gap-2">
+        <span className="text-[#78A9FF] font-bold select-none text-xs">soc@cyberguard-2030:~$</span>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder='Type a command (e.g. "pqc", "quantum-sim", "ai-swarm", "deepfake", "help")...'
-          className="flex-1 bg-transparent border-none outline-none text-[#F0F4F8] text-xs placeholder-[#8392A5]/50 font-mono"
+          className="flex-1 bg-transparent border-none outline-none text-[#F4F4F4] text-xs placeholder-[#A8A8A8]/50 font-mono"
         />
       </div>
     </div>

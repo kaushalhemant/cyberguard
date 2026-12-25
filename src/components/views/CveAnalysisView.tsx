@@ -58,19 +58,19 @@ export default function CveAnalysisView({
           <span className="text-[10px] font-mono text-slate-400 uppercase">Presets:</span>
           <button
             onClick={() => handleQuickPreset('CVE-2023-4966')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
           >
             🚨 CVE-2023-4966 (Citrix)
           </button>
           <button
             onClick={() => handleQuickPreset('CVE-2021-44228')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
           >
             🚨 CVE-2021-44228 (Log4j)
           </button>
           <button
             onClick={() => handleQuickPreset('CVE-2024-3094')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-amber-500/30 text-amber-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-amber-500/30 text-amber-300 text-[10px] font-mono transition-colors"
           >
             ⚠️ CVE-2024-3094 (XZ Utils)
           </button>
@@ -87,7 +87,7 @@ export default function CveAnalysisView({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by CVE ID, software, or keyword (e.g. Citrix, OpenSSL, Windows)..."
-              className="w-full h-9 pl-9 pr-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-cyan-500 font-mono"
+              className="w-full h-9 pl-9 pr-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-cyan-500 font-mono"
             />
           </div>
 
@@ -95,7 +95,7 @@ export default function CveAnalysisView({
             <select
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
-              className="h-9 px-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-300 focus:border-cyan-500 cursor-pointer w-full sm:w-auto"
+              className="h-9 px-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-300 focus:border-cyan-500 cursor-pointer w-full sm:w-auto"
             >
               <option value="ALL">All Severities</option>
               <option value="CRITICAL">Critical Only (9.0 - 10.0)</option>
@@ -153,7 +153,7 @@ export default function CveAnalysisView({
                     </span>
                     <div className="flex items-center gap-1.5">
                       <StatusBadge severity={cve.severity} />
-                      <span className="font-mono text-xs font-bold text-white bg-[#101726] px-1.5 py-0.5 rounded border border-[#1C273C]">
+                      <span className="font-mono text-xs font-bold text-white bg-[#262626] px-1.5 py-0.5 rounded border border-[#393939]">
                         {cve.score}
                       </span>
                     </div>
@@ -164,7 +164,7 @@ export default function CveAnalysisView({
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-[#1C273C] flex items-center justify-between font-mono text-[10px] text-slate-400">
+                <div className="pt-2 border-t border-[#393939] flex items-center justify-between font-mono text-[10px] text-slate-400">
                   <span>Modified: {new Date(cve.lastModified).toLocaleDateString()}</span>
                   <a
                     href={`https://nvd.nist.gov/vuln/detail/${cve.id}`}

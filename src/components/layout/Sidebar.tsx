@@ -128,19 +128,19 @@ export default function Sidebar({
 
       {/* Sidebar Container */}
       <aside 
-        className={`fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col bg-[#0B0F19] border-r border-[#1C273C] transition-all duration-200 select-none ${
+        className={`fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col bg-[#161616] border-r border-[#393939] transition-all duration-200 select-none ${
           collapsed ? 'w-[68px]' : 'w-[260px]'
         } ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-14 border-b border-[#1C273C] flex items-center justify-between px-3.5 bg-[#0B0F19]">
+        <div className="h-14 border-b border-[#393939] flex items-center justify-between px-3.5 bg-[#161616]">
           <div 
             onClick={() => handleNavClick('command-center')}
             className="flex items-center gap-2.5 cursor-pointer overflow-hidden"
           >
-            <div className="w-8 h-8 rounded-md bg-[#111A2E] border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.2)]">
+            <div className="w-8 h-8 rounded-md bg-[#262626] border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
               <ShieldCheck className="w-5 h-5 text-blue-400" />
             </div>
             {!collapsed && (
@@ -180,7 +180,7 @@ export default function Sidebar({
                 </div>
               )}
               {collapsed && groupIdx > 0 && (
-                <div className="border-t border-[#1C273C] my-2" />
+                <div className="border-t border-[#393939] my-2" />
               )}
               {group.items.map((item) => {
                 const Icon = item.icon;
@@ -191,8 +191,8 @@ export default function Sidebar({
                     onClick={() => handleNavClick(item.id)}
                     className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs font-medium transition-all group relative ${
                       isActive 
-                        ? 'bg-blue-600/15 text-blue-300 border border-blue-500/40 shadow-[0_0_15px_rgba(59,130,246,0.15)] font-semibold' 
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-[#121A2D] border border-transparent'
+                        ? 'bg-blue-600/15 text-blue-300 border border-blue-500/40 font-semibold' 
+                        : 'text-slate-400 hover:text-slate-200 hover:bg-[#262626] border border-transparent'
                     }`}
                     title={collapsed ? item.label : undefined}
                   >
@@ -217,7 +217,7 @@ export default function Sidebar({
                     )}
 
                     {collapsed && isActive && (
-                      <div className="absolute right-1 w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_#3B82F6]" />
+                      <div className="absolute right-1 w-1.5 h-1.5 rounded-full bg-blue-400" />
                     )}
                   </button>
                 );
@@ -227,9 +227,9 @@ export default function Sidebar({
         </div>
 
         {/* Sidebar Footer / Telemetry Status */}
-        <div className="p-2.5 border-t border-[#1C273C] bg-[#090D15]">
+        <div className="p-2.5 border-t border-[#393939] bg-[#0D0D0D]">
           {!collapsed ? (
-            <div className="bg-[#0E1524] border border-[#1C273C] rounded-md p-2.5 space-y-1.5 text-[10px] font-mono">
+            <div className="bg-[#262626] border border-[#393939] rounded-md p-2.5 space-y-1.5 text-[10px] font-mono">
               <div className="flex items-center justify-between text-slate-400">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -248,7 +248,7 @@ export default function Sidebar({
             </div>
           ) : (
             <div className="flex justify-center" title="Deterministic Engine: ONLINE">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10B981]" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             </div>
           )}
         </div>

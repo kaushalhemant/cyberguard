@@ -90,8 +90,8 @@ export default function SiemIncidentsView({
                   onClick={() => setSelectedIncident(inc)}
                   className={`command-card p-3.5 space-y-2 cursor-pointer transition-all ${
                     isSelected 
-                      ? 'border-blue-500 bg-[#121B2F] shadow-[0_0_15px_rgba(59,130,246,0.15)]' 
-                      : 'hover:border-slate-700 hover:bg-[#101726]'
+                      ? 'border-blue-500 bg-[#262626]' 
+                      : 'hover:border-slate-700 hover:bg-[#262626]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -106,7 +106,7 @@ export default function SiemIncidentsView({
                     {inc.title}
                   </h4>
 
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-[#1C273C]/50">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-[#393939]/50">
                     <span className="truncate max-w-[160px]">{inc.target}</span>
                     <span>{new Date(inc.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>
@@ -126,7 +126,7 @@ export default function SiemIncidentsView({
             <div className="space-y-4">
               {/* Incident Header Card */}
               <div className="command-card p-4 space-y-3 border-blue-500/30">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C273C] pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#393939] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-blue-400">{activeIncident.id}</span>
@@ -152,25 +152,25 @@ export default function SiemIncidentsView({
 
                 {/* Metadata Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[10px]">
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Target Asset</span>
                     <span className="font-bold text-xs text-cyan-300 truncate block" title={activeIncident.target}>
                       {activeIncident.target}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">MITRE Tactic</span>
                     <span className="font-bold text-xs text-amber-300 truncate block" title={activeIncident.mitreTactic}>
                       {activeIncident.mitreTactic}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Technique ID</span>
                     <span className="font-bold text-xs text-purple-300 truncate block" title={activeIncident.mitreTechniqueId}>
                       {activeIncident.mitreTechniqueId}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Assigned Officer</span>
                     <span className="font-bold text-xs text-emerald-300 truncate block" title={activeIncident.assignedOfficer}>
                       {activeIncident.assignedOfficer}
@@ -179,7 +179,7 @@ export default function SiemIncidentsView({
                 </div>
 
                 {/* Description */}
-                <div className="text-xs font-sans text-slate-300 bg-[#111827] p-3 rounded border border-[#1C273C]">
+                <div className="text-xs font-sans text-slate-300 bg-[#161616] p-3 rounded border border-[#393939]">
                   {activeIncident.description}
                 </div>
 
@@ -208,7 +208,7 @@ export default function SiemIncidentsView({
                       value={containmentInput}
                       onChange={(e) => setContainmentInput(e.target.value)}
                       placeholder="e.g. Edge firewall IP rule deployed"
-                      className="w-full h-8 px-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
+                      className="w-full h-8 px-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
                     />
                   </div>
 
@@ -221,7 +221,7 @@ export default function SiemIncidentsView({
                       onChange={(e) => setNoteInput(e.target.value)}
                       placeholder="e.g. Validated threat signature with security team..."
                       rows={2}
-                      className="w-full p-2.5 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
+                      className="w-full p-2.5 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
                     />
                   </div>
 
@@ -259,7 +259,7 @@ export default function SiemIncidentsView({
                   </h4>
                   <div className="space-y-1.5">
                     {activeIncident.notes.map((note, idx) => (
-                      <div key={idx} className="p-2 rounded bg-[#101726] border border-[#1C273C] text-xs font-sans text-slate-300 flex items-start gap-2">
+                      <div key={idx} className="p-2 rounded bg-[#262626] border border-[#393939] text-xs font-sans text-slate-300 flex items-start gap-2">
                         <span className="text-blue-400 font-mono font-bold">•</span>
                         <span>{note}</span>
                       </div>

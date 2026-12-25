@@ -60,19 +60,19 @@ export default function OsintAnalysisView({
           <span className="text-[10px] font-mono text-slate-400 uppercase">Presets:</span>
           <button
             onClick={() => handleSample('185.220.101.5')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
           >
             🚨 TOR Exit Node (185.220.101.5)
           </button>
           <button
             onClick={() => handleSample('1.1.1.1')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
           >
             🟢 Cloudflare DNS (1.1.1.1)
           </button>
           <button
             onClick={() => handleSample('cloudflare.com')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-blue-500/30 text-blue-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-blue-500/30 text-blue-300 text-[10px] font-mono transition-colors"
           >
             🌐 Enterprise Host (cloudflare.com)
           </button>
@@ -100,7 +100,7 @@ export default function OsintAnalysisView({
                     value={targetInput}
                     onChange={(e) => setTargetInput(e.target.value)}
                     placeholder="e.g. 185.220.101.5 or domain.com"
-                    className="w-full h-9 pl-9 pr-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-cyan-500 font-mono"
+                    className="w-full h-9 pl-9 pr-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-cyan-500 font-mono"
                   />
                 </div>
               </div>
@@ -115,7 +115,7 @@ export default function OsintAnalysisView({
               <button
                 type="submit"
                 disabled={!targetInput.trim() || loading}
-                className="w-full py-2.5 px-4 rounded-md bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold font-sans text-xs uppercase tracking-wider transition-all shadow-[0_0_12px_rgba(6,182,212,0.3)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full py-2.5 px-4 rounded-md bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold font-sans text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
@@ -151,7 +151,7 @@ export default function OsintAnalysisView({
             <div className="space-y-4">
               {/* Verdict Summary Card */}
               <div className="command-card p-4 space-y-3 border-cyan-500/30">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C273C] pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#393939] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono text-slate-400 uppercase">Target:</span>
@@ -173,25 +173,25 @@ export default function OsintAnalysisView({
 
                 {/* GeoIP & ASN Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[10px]">
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Location</span>
                     <span className="font-bold text-xs text-white">
                       {currentResult.location.country} {currentResult.location.flag}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">City</span>
                     <span className="font-bold text-xs text-cyan-300">
                       {currentResult.location.city || 'Undisclosed'}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Autonomous System</span>
                     <span className="font-bold text-xs text-purple-300 truncate block" title={currentResult.location.asn}>
                       {currentResult.location.asn}
                     </span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">ISP Provider</span>
                     <span className="font-bold text-xs text-slate-200 truncate block" title={currentResult.location.isp}>
                       {currentResult.location.isp}
@@ -207,7 +207,7 @@ export default function OsintAnalysisView({
                       {currentResult.reputationScore} / 100
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-[#090D14] border border-[#1C273C] rounded-full overflow-hidden flex">
+                  <div className="w-full h-2 bg-[#0D0D0D] border border-[#393939] rounded-full overflow-hidden flex">
                     <div 
                       className={`h-full ${currentResult.reputationScore >= 50 ? 'bg-red-500' : 'bg-emerald-500'}`} 
                       style={{ width: `${Math.max(currentResult.reputationScore, 5)}%` }} 
@@ -228,7 +228,7 @@ export default function OsintAnalysisView({
 
                 {/* Domain Registration Information (Separated from IP Geolocation) */}
                 {currentResult.domainRegistration && (
-                  <div className="p-2.5 rounded bg-[#101726] border border-[#1C273C] grid grid-cols-2 gap-2 text-[10px] font-mono">
+                  <div className="p-2.5 rounded bg-[#262626] border border-[#393939] grid grid-cols-2 gap-2 text-[10px] font-mono">
                     <div>
                       <span className="text-slate-400 block">Domain Registrar</span>
                       <span className="text-white font-bold">{currentResult.domainRegistration.registrar}</span>
@@ -245,7 +245,7 @@ export default function OsintAnalysisView({
                 )}
 
                 {/* Data Source & Limitations Attribution */}
-                <div className="pt-2 border-t border-[#1C273C] flex flex-col sm:flex-row sm:items-center justify-between text-[10px] font-mono text-slate-400 gap-1">
+                <div className="pt-2 border-t border-[#393939] flex flex-col sm:flex-row sm:items-center justify-between text-[10px] font-mono text-slate-400 gap-1">
                   <span>Source: <strong>{currentResult.location?.source || 'Authoritative DNS / GeoIP Registry'}</strong></span>
                   <span>Audited: {new Date(currentResult.timestamp).toLocaleTimeString()}</span>
                 </div>
@@ -259,7 +259,7 @@ export default function OsintAnalysisView({
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[10px]">
                     {currentResult.openPorts.map((p, idx) => (
-                      <div key={idx} className="bg-[#111827] border border-[#1C273C] p-2 rounded flex justify-between items-center">
+                      <div key={idx} className="bg-[#161616] border border-[#393939] p-2 rounded flex justify-between items-center">
                         <div>
                           <span className="font-bold text-slate-200 block">PORT {p.port}</span>
                           <span className="text-slate-400">{p.service}</span>
@@ -279,7 +279,7 @@ export default function OsintAnalysisView({
                   </h4>
                   <div className="space-y-1 font-mono text-[11px]">
                     {currentResult.dnsRecords.map((dns, idx) => (
-                      <div key={idx} className="flex items-center justify-between p-2 rounded bg-[#111827] border border-[#1C273C]">
+                      <div key={idx} className="flex items-center justify-between p-2 rounded bg-[#161616] border border-[#393939]">
                         <span className="text-cyan-400 font-bold">{dns.type}</span>
                         <span className="text-slate-300 truncate max-w-sm">{dns.value}</span>
                         <StatusBadge status={dns.status} />

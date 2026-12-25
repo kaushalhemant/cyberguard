@@ -87,10 +87,10 @@ export default function CommandCenterView({
   return (
     <div className="space-y-4">
       {/* Top Welcome / Status Hero Banner */}
-      <div className="command-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-[#0D1424] via-[#0E1729] to-[#121B30] border-blue-500/20">
+      <div className="command-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#262626] border-blue-500/20">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10B981]" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">
               Active Security Workstation • Operational
             </span>
@@ -198,7 +198,7 @@ export default function CommandCenterView({
 
             {/* Segmented Distribution Bar */}
             <div className="space-y-1.5">
-              <div className="h-3 w-full rounded-md bg-[#090D14] border border-[#1C273C] overflow-hidden flex">
+              <div className="h-3 w-full rounded-md bg-[#0D0D0D] border border-[#393939] overflow-hidden flex">
                 <div 
                   className="bg-red-500 h-full transition-all" 
                   style={{ width: `${severityDistribution.pctCritical}%` }}
@@ -223,22 +223,22 @@ export default function CommandCenterView({
 
               {/* Legend with Counts */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono pt-1">
-                <div className="flex items-center gap-2 bg-[#121B2D] p-2 rounded border border-[#1C273C]">
+                <div className="flex items-center gap-2 bg-[#262626] p-2 rounded border border-[#393939]">
                   <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
                   <span className="text-slate-400">Critical:</span>
                   <strong className="text-white ml-auto">{severityDistribution.critical} ({severityDistribution.pctCritical}%)</strong>
                 </div>
-                <div className="flex items-center gap-2 bg-[#121B2D] p-2 rounded border border-[#1C273C]">
+                <div className="flex items-center gap-2 bg-[#262626] p-2 rounded border border-[#393939]">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                   <span className="text-slate-400">High:</span>
                   <strong className="text-white ml-auto">{severityDistribution.high} ({severityDistribution.pctHigh}%)</strong>
                 </div>
-                <div className="flex items-center gap-2 bg-[#121B2D] p-2 rounded border border-[#1C273C]">
+                <div className="flex items-center gap-2 bg-[#262626] p-2 rounded border border-[#393939]">
                   <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                   <span className="text-slate-400">Medium:</span>
                   <strong className="text-white ml-auto">{severityDistribution.medium} ({severityDistribution.pctMedium}%)</strong>
                 </div>
-                <div className="flex items-center gap-2 bg-[#121B2D] p-2 rounded border border-[#1C273C]">
+                <div className="flex items-center gap-2 bg-[#262626] p-2 rounded border border-[#393939]">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                   <span className="text-slate-400">Clean:</span>
                   <strong className="text-white ml-auto">{severityDistribution.low} ({severityDistribution.pctLow}%)</strong>
@@ -259,7 +259,7 @@ export default function CommandCenterView({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
               <button
                 onClick={() => onQuickSample('url')}
-                className="p-2.5 rounded-md bg-[#121B2D] hover:bg-[#18243C] border border-blue-500/30 text-left transition-all group cursor-pointer"
+                className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-blue-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-blue-400">
                   <span>Phishing URL Audit</span>
@@ -273,7 +273,7 @@ export default function CommandCenterView({
 
               <button
                 onClick={() => onQuickSample('hash')}
-                className="p-2.5 rounded-md bg-[#121B2D] hover:bg-[#18243C] border border-amber-500/30 text-left transition-all group cursor-pointer"
+                className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-amber-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-400">
                   <span>Malware Hash Forensics</span>
@@ -287,7 +287,7 @@ export default function CommandCenterView({
 
               <button
                 onClick={() => onQuickSample('cve')}
-                className="p-2.5 rounded-md bg-[#121B2D] hover:bg-[#18243C] border border-cyan-500/30 text-left transition-all group cursor-pointer"
+                className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-cyan-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-cyan-400">
                   <span>NIST CVE Search</span>
@@ -301,7 +301,7 @@ export default function CommandCenterView({
 
               <button
                 onClick={() => onQuickSample('email')}
-                className="p-2.5 rounded-md bg-[#121B2D] hover:bg-[#18243C] border border-emerald-500/30 text-left transition-all group cursor-pointer"
+                className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-emerald-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-emerald-400">
                   <span>Email Breach Check</span>
@@ -315,7 +315,7 @@ export default function CommandCenterView({
 
               <button
                 onClick={() => onQuickSample('deepfake')}
-                className="p-2.5 rounded-md bg-[#121B2D] hover:bg-[#18243C] border border-purple-500/30 text-left transition-all group cursor-pointer"
+                className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-purple-500/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-purple-400">
                   <span>Deepfake Detection</span>
@@ -329,7 +329,7 @@ export default function CommandCenterView({
 
               <button
                 onClick={() => onNavigateTab('stix-bundler')}
-                className="p-2.5 rounded-md bg-[#121B2D] hover:bg-[#18243C] border border-slate-600/30 text-left transition-all group cursor-pointer"
+                className="p-2.5 rounded-md bg-[#262626] hover:bg-[#393939] border border-slate-600/30 text-left transition-all group cursor-pointer"
               >
                 <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-300">
                   <span>OASIS STIX 3.0 Export</span>
@@ -368,7 +368,7 @@ export default function CommandCenterView({
                 <div
                   key={inc.id}
                   onClick={() => onSelectIncident(inc)}
-                  className="p-2.5 rounded bg-[#101726] border border-[#1C273C] hover:border-blue-500/40 transition-colors cursor-pointer space-y-1.5"
+                  className="p-2.5 rounded bg-[#262626] border border-[#393939] hover:border-blue-500/40 transition-colors cursor-pointer space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-1.5">
                     <span className="font-mono text-[10px] text-blue-400 font-semibold">{inc.id}</span>
@@ -393,22 +393,22 @@ export default function CommandCenterView({
             </h3>
 
             <div className="space-y-2 text-slate-300">
-              <div className="flex items-center justify-between py-1 border-b border-[#1C273C]/50">
+              <div className="flex items-center justify-between py-1 border-b border-[#393939]/50">
                 <span className="text-slate-400">CyberGuard Core Engine</span>
                 <span className="text-emerald-400 font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   ONLINE (Deterministic)
                 </span>
               </div>
-              <div className="flex items-center justify-between py-1 border-b border-[#1C273C]/50">
+              <div className="flex items-center justify-between py-1 border-b border-[#393939]/50">
                 <span className="text-slate-400">NIST NVD CVE v2.0 Feed</span>
                 <span className="text-cyan-400 font-bold">CONNECTED</span>
               </div>
-              <div className="flex items-center justify-between py-1 border-b border-[#1C273C]/50">
+              <div className="flex items-center justify-between py-1 border-b border-[#393939]/50">
                 <span className="text-slate-400">OASIS STIX 2.1 / 3.0</span>
                 <span className="text-blue-400 font-bold">ACTIVE</span>
               </div>
-              <div className="flex items-center justify-between py-1 border-b border-[#1C273C]/50">
+              <div className="flex items-center justify-between py-1 border-b border-[#393939]/50">
                 <span className="text-slate-400">Post-Quantum Cryptography</span>
                 <span className="text-purple-400 font-bold">FIPS 203 READY</span>
               </div>

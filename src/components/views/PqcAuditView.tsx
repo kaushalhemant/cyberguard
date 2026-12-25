@@ -67,7 +67,7 @@ export default function PqcAuditView({
               setTargetDomain('quantum-defense.gov');
               onAnalyzePqc('quantum-defense.gov');
             }}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-purple-500/30 text-purple-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-purple-500/30 text-purple-300 text-[10px] font-mono transition-colors"
           >
             🛡️ PQC Mesh (quantum-defense.gov)
           </button>
@@ -76,7 +76,7 @@ export default function PqcAuditView({
               setTargetDomain('legacy-bank.org');
               onAnalyzePqc('legacy-bank.org');
             }}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
           >
             🚨 Legacy RSA (legacy-bank.org)
           </button>
@@ -98,7 +98,7 @@ export default function PqcAuditView({
                 value={targetDomain}
                 onChange={(e) => setTargetDomain(e.target.value)}
                 placeholder="e.g. enterprise-domain.com"
-                className="flex-1 h-8.5 px-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-purple-500 font-mono"
+                className="flex-1 h-8.5 px-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-purple-500 font-mono"
               />
               <button
                 type="submit"
@@ -110,7 +110,7 @@ export default function PqcAuditView({
             </form>
 
             {pqcResult && (
-              <div className="space-y-3 pt-2 border-t border-[#1C273C]">
+              <div className="space-y-3 pt-2 border-t border-[#393939]">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono text-slate-300 truncate max-w-[200px]">
                     {pqcResult.target}
@@ -127,7 +127,7 @@ export default function PqcAuditView({
                     <span className="text-slate-400">Quantum Readiness Index:</span>
                     <span className="text-purple-400 font-bold">{pqcResult.quantumReadinessScore} / 100</span>
                   </div>
-                  <div className="w-full h-2 bg-[#090D14] rounded-full overflow-hidden flex">
+                  <div className="w-full h-2 bg-[#0D0D0D] rounded-full overflow-hidden flex">
                     <div 
                       className="bg-purple-500 h-full transition-all" 
                       style={{ width: `${pqcResult.quantumReadinessScore}%` }} 
@@ -139,7 +139,7 @@ export default function PqcAuditView({
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Audited Cryptographic Algorithms:</span>
                   {pqcResult.ciphers.map((c, idx) => (
-                    <div key={idx} className="p-2 rounded bg-[#101726] border border-[#1C273C] flex items-center justify-between text-xs font-mono">
+                    <div key={idx} className="p-2 rounded bg-[#262626] border border-[#393939] flex items-center justify-between text-xs font-mono">
                       <div>
                         <span className="font-bold text-white block">{c.name}</span>
                         <span className="text-[10px] text-slate-400">{c.nistStandard}</span>
@@ -166,7 +166,7 @@ export default function PqcAuditView({
                 <select
                   value={simCipher}
                   onChange={(e) => setSimCipher(e.target.value as any)}
-                  className="w-full h-8 px-2 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-300"
+                  className="w-full h-8 px-2 bg-[#161616] border border-[#393939] rounded text-xs text-slate-300"
                 >
                   <option value="RSA">RSA (Factoring)</option>
                   <option value="ECC">ECC (Discrete Log)</option>
@@ -179,7 +179,7 @@ export default function PqcAuditView({
                 <select
                   value={simKeySize}
                   onChange={(e) => setSimKeySize(parseInt(e.target.value, 10))}
-                  className="w-full h-8 px-2 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-300"
+                  className="w-full h-8 px-2 bg-[#161616] border border-[#393939] rounded text-xs text-slate-300"
                 >
                   <option value={1024}>1024 bits</option>
                   <option value={2048}>2048 bits</option>
@@ -189,20 +189,20 @@ export default function PqcAuditView({
 
               <button
                 type="submit"
-                className="col-span-2 h-8 rounded bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold font-sans text-xs uppercase tracking-wider transition-colors"
+                className="col-span-2 h-8 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold font-sans text-xs uppercase tracking-wider transition-colors"
               >
                 Simulate Shor Execution
               </button>
             </form>
 
             {simResult && (
-              <div className="space-y-2.5 pt-2 border-t border-[#1C273C] font-mono text-xs">
+              <div className="space-y-2.5 pt-2 border-t border-[#393939] font-mono text-xs">
                 <div className="grid grid-cols-2 gap-2 text-[10px]">
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Est. Logical Qubits</span>
                     <span className="font-bold text-xs text-cyan-300">{simResult.estimatedLogicalQubits.toLocaleString()}</span>
                   </div>
-                  <div className="bg-[#111827] border border-[#1C273C] p-2 rounded">
+                  <div className="bg-[#161616] border border-[#393939] p-2 rounded">
                     <span className="text-slate-400 block">Shor Execution Time</span>
                     <span className={`font-bold text-xs ${simResult.shorExecutionSeconds < 60 ? 'text-red-400' : 'text-emerald-400'}`}>
                       {simResult.shorExecutionSeconds < 60 ? `${simResult.shorExecutionSeconds}s (Instant)` : '> 10^12 yrs'}
@@ -210,12 +210,12 @@ export default function PqcAuditView({
                   </div>
                 </div>
 
-                <div className="bg-[#101726] p-2.5 rounded border border-[#1C273C] space-y-1">
+                <div className="bg-[#262626] p-2.5 rounded border border-[#393939] space-y-1">
                   <span className="text-[10px] text-amber-400 uppercase font-bold block">Security Assessment:</span>
                   <p className="text-xs text-slate-300 font-sans">{simResult.securityAssessment}</p>
                 </div>
 
-                <div className="bg-[#101726] p-2.5 rounded border border-[#1C273C] space-y-1">
+                <div className="bg-[#262626] p-2.5 rounded border border-[#393939] space-y-1">
                   <span className="text-[10px] text-purple-300 uppercase font-bold block">PQC Recommendation:</span>
                   <p className="text-xs text-slate-300 font-sans">{simResult.recommendedPqcAlternative}</p>
                 </div>

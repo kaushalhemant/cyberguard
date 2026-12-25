@@ -34,8 +34,8 @@ export default function QuickInvestigationModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-[#0D1424] border border-[#1C273C] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative">
-        <div className="flex items-center justify-between border-b border-[#1C273C] pb-3">
+      <div className="bg-[#262626] border border-[#393939] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative">
+        <div className="flex items-center justify-between border-b border-[#393939] pb-3">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
               <Search className="w-4 h-4" />
@@ -54,7 +54,7 @@ export default function QuickInvestigationModal({
         </div>
 
         {/* Vector Tabs */}
-        <div className="grid grid-cols-5 gap-1.5 p-1 bg-[#090D14] rounded-md border border-[#1C273C] text-[10px] font-mono">
+        <div className="grid grid-cols-5 gap-1.5 p-1 bg-[#0D0D0D] rounded-md border border-[#393939] text-[10px] font-mono">
           <button
             type="button"
             onClick={() => setTargetType('url')}
@@ -118,7 +118,7 @@ export default function QuickInvestigationModal({
                 targetType === 'cve' ? 'e.g. CVE-2023-4966' :
                 targetType === 'email' ? 'target@domain.com' : 'filename or media artifact'
               }
-              className="w-full h-9 px-3 bg-[#111827] border border-[#1C273C] rounded text-slate-200 placeholder-slate-500 focus:border-blue-500"
+              className="w-full h-9 px-3 bg-[#161616] border border-[#393939] rounded text-slate-200 placeholder-slate-500 focus:border-blue-500"
             />
           </div>
 
@@ -132,30 +132,30 @@ export default function QuickInvestigationModal({
         </form>
 
         {/* 1-Click Fast Track Presets */}
-        <div className="pt-2 border-t border-[#1C273C] space-y-1.5">
+        <div className="pt-2 border-t border-[#393939] space-y-1.5">
           <span className="text-[10px] font-mono text-slate-400 uppercase block">Instant Benchmarks:</span>
           <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
             <button
               onClick={() => handleSelectPreset('url', 'https://secure-update-portal.org')}
-              className="p-1.5 rounded bg-[#111827] hover:bg-[#162136] border border-[#1C273C] text-slate-300 text-left truncate"
+              className="p-1.5 rounded bg-[#161616] hover:bg-[#2C2C2C] border border-[#393939] text-slate-300 text-left truncate"
             >
               🚨 Phishing URL
             </button>
             <button
               onClick={() => handleSelectPreset('hash', '44d88612fea8a8f36de82e1278abb02f')}
-              className="p-1.5 rounded bg-[#111827] hover:bg-[#162136] border border-[#1C273C] text-slate-300 text-left truncate"
+              className="p-1.5 rounded bg-[#161616] hover:bg-[#2C2C2C] border border-[#393939] text-slate-300 text-left truncate"
             >
               ⚠️ AsyncRAT Hash
             </button>
             <button
               onClick={() => handleSelectPreset('cve', 'CVE-2023-4966')}
-              className="p-1.5 rounded bg-[#111827] hover:bg-[#162136] border border-[#1C273C] text-slate-300 text-left truncate"
+              className="p-1.5 rounded bg-[#161616] hover:bg-[#2C2C2C] border border-[#393939] text-slate-300 text-left truncate"
             >
               🚨 CVE-2023-4966
             </button>
             <button
               onClick={() => handleSelectPreset('email', 'usxr@yahoo.com')}
-              className="p-1.5 rounded bg-[#111827] hover:bg-[#162136] border border-[#1C273C] text-slate-300 text-left truncate"
+              className="p-1.5 rounded bg-[#161616] hover:bg-[#2C2C2C] border border-[#393939] text-slate-300 text-left truncate"
             >
               🟢 Leaked Email Target
             </button>

@@ -62,13 +62,13 @@ export default function EmailBreachView({
           <span className="text-[10px] font-mono text-slate-400 uppercase">Presets:</span>
           <button
             onClick={() => handleSample('usxr@yahoo.com')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
           >
             🚨 Compromised Target (usxr@yahoo.com)
           </button>
           <button
             onClick={() => handleSample('secure@cyberguard.gov')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
           >
             🟢 Verified Clean (secure@cyberguard.gov)
           </button>
@@ -96,7 +96,7 @@ export default function EmailBreachView({
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="e.g. employee@company.com"
-                    className="w-full h-9 pl-9 pr-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-emerald-500 font-mono"
+                    className="w-full h-9 pl-9 pr-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-emerald-500 font-mono"
                   />
                 </div>
               </div>
@@ -111,7 +111,7 @@ export default function EmailBreachView({
               <button
                 type="submit"
                 disabled={!emailInput.trim() || loading}
-                className="w-full py-2.5 px-4 rounded-md bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold font-sans text-xs uppercase tracking-wider transition-all shadow-[0_0_12px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full py-2.5 px-4 rounded-md bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold font-sans text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
@@ -127,7 +127,7 @@ export default function EmailBreachView({
               </button>
             </form>
 
-            <div className="text-[10px] font-mono text-slate-400 space-y-1 pt-1 border-t border-[#1C273C]">
+            <div className="text-[10px] font-mono text-slate-400 space-y-1 pt-1 border-t border-[#393939]">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Zero-Retention Enforced: Target email is not stored or shared</span>
@@ -158,7 +158,7 @@ export default function EmailBreachView({
             <div className="space-y-4">
               {/* Verdict Summary Card */}
               <div className="command-card p-4 space-y-3 border-emerald-500/30">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C273C] pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#393939] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono text-slate-400 uppercase">Target:</span>
@@ -197,7 +197,7 @@ export default function EmailBreachView({
                       {currentScan.riskScore} / 100
                     </span>
                   </div>
-                  <div className="w-full h-2.5 bg-[#090D14] border border-[#1C273C] rounded-full overflow-hidden flex">
+                  <div className="w-full h-2.5 bg-[#0D0D0D] border border-[#393939] rounded-full overflow-hidden flex">
                     <div 
                       className={`h-full ${
                         currentScan.riskScore >= 70 
@@ -220,7 +220,7 @@ export default function EmailBreachView({
 
                   <div className="space-y-2">
                     {currentScan.breaches.map((b) => (
-                      <div key={b.id} className="p-3 rounded bg-[#101726] border border-[#1C273C] space-y-1.5">
+                      <div key={b.id} className="p-3 rounded bg-[#262626] border border-[#393939] space-y-1.5">
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-xs text-white">{b.Title}</span>
                           <StatusBadge severity={b.severity} />
@@ -228,7 +228,7 @@ export default function EmailBreachView({
                         <p className="text-xs font-sans text-slate-300" dangerouslySetInnerHTML={{ __html: b.Description }} />
                         <div className="flex flex-wrap gap-1 pt-1">
                           {b.DataClasses.map((dc, i) => (
-                            <span key={i} className="px-1.5 py-0.2 rounded bg-[#162136] border border-[#202E48] text-slate-300 font-mono text-[9px]">
+                            <span key={i} className="px-1.5 py-0.2 rounded bg-[#2C2C2C] border border-[#525252] text-slate-300 font-mono text-[9px]">
                               {dc}
                             </span>
                           ))}

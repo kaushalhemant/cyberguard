@@ -699,7 +699,7 @@ export default function Dashboard({
   };
 
   return (
-    <div className="h-screen bg-[#080C14] text-[#F1F5F9] flex flex-row overflow-hidden">
+    <div className="h-screen bg-[#161616] text-[#F4F4F4] flex flex-row overflow-hidden">
       {/* 1. Persistent Sidebar Navigation */}
       <Sidebar
         activeTab={activeTab}
@@ -894,7 +894,7 @@ export default function Dashboard({
               </p>
               <button
                 onClick={() => setActiveTab('command-center')}
-                className="px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-sans text-xs font-semibold uppercase tracking-wider transition-colors shadow-[0_0_12px_rgba(59,130,246,0.3)]"
+                className="px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-sans text-xs font-semibold uppercase tracking-wider transition-colors"
               >
                 Return to Command Center
               </button>
@@ -925,7 +925,7 @@ export default function Dashboard({
             <div className="flex justify-end mb-1">
               <button
                 onClick={() => setShowTerminal(false)}
-                className="px-2.5 py-1 rounded bg-[#111A2E] hover:bg-[#1E2D48] text-slate-300 border border-[#202E48] text-xs font-mono transition-colors"
+                className="px-2.5 py-1 rounded bg-[#262626] hover:bg-[#474747] text-slate-300 border border-[#525252] text-xs font-mono transition-colors"
               >
                 ✕ Close Shell
               </button>

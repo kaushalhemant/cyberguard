@@ -71,7 +71,7 @@ export default function AiSwarmView({
         <button
           onClick={handleTestConnection}
           disabled={isPinging}
-          className="px-3 py-1.5 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-purple-500/30 text-purple-300 text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+          className="px-3 py-1.5 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-purple-500/30 text-purple-300 text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
         >
           {isPinging ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Activity className="w-3.5 h-3.5" />}
           <span>Test Worker RPC Node</span>
@@ -87,7 +87,7 @@ export default function AiSwarmView({
       )}
 
       {/* Infrastructure Prerequisites Card */}
-      <div className="command-card p-4 border-amber-500/30 bg-[#0E1422] space-y-3">
+      <div className="command-card p-4 border-amber-500/30 bg-[#262626] space-y-3">
         <div className="flex items-center gap-2 text-amber-400 text-xs font-bold font-mono uppercase tracking-wider">
           <AlertOctagon className="w-4 h-4" />
           <span>Missing Prerequisites for Autonomous Execution</span>
@@ -97,7 +97,7 @@ export default function AiSwarmView({
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-[11px] pt-1">
-          <div className="p-3 rounded bg-[#0A0E18] border border-[#1C273C] space-y-1.5">
+          <div className="p-3 rounded bg-[#161616] border border-[#393939] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-slate-300 font-bold flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-purple-400" />
@@ -112,7 +112,7 @@ export default function AiSwarmView({
             </p>
           </div>
 
-          <div className="p-3 rounded bg-[#0A0E18] border border-[#1C273C] space-y-1.5">
+          <div className="p-3 rounded bg-[#161616] border border-[#393939] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-slate-300 font-bold flex items-center gap-1.5">
                 <Server className="w-3.5 h-3.5 text-cyan-400" />
@@ -127,7 +127,7 @@ export default function AiSwarmView({
             </p>
           </div>
 
-          <div className="p-3 rounded bg-[#0A0E18] border border-[#1C273C] space-y-1.5">
+          <div className="p-3 rounded bg-[#161616] border border-[#393939] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-slate-300 font-bold flex items-center gap-1.5">
                 <Network className="w-3.5 h-3.5 text-emerald-400" />
@@ -163,7 +163,7 @@ export default function AiSwarmView({
               {agent.role}
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px] bg-[#111827] p-2 rounded border border-[#1C273C]">
+            <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px] bg-[#161616] p-2 rounded border border-[#393939]">
               <div>
                 <span className="text-slate-400 block">Status</span>
                 <span className="font-bold text-amber-400">OFFLINE</span>
@@ -201,7 +201,7 @@ export default function AiSwarmView({
                 <select
                   value={selectedAgentId}
                   disabled
-                  className="w-full h-8 px-2 bg-[#111827] border border-[#1C273C] rounded text-slate-400 cursor-not-allowed"
+                  className="w-full h-8 px-2 bg-[#161616] border border-[#393939] rounded text-slate-400 cursor-not-allowed"
                 >
                   {agents.map(a => (
                     <option key={a.id} value={a.id}>{a.name} ({a.role})</option>
@@ -215,7 +215,7 @@ export default function AiSwarmView({
                   type="text"
                   value={playbookInput}
                   disabled
-                  className="w-full h-8 px-2.5 bg-[#111827] border border-[#1C273C] rounded text-slate-400 cursor-not-allowed"
+                  className="w-full h-8 px-2.5 bg-[#161616] border border-[#393939] rounded text-slate-400 cursor-not-allowed"
                 />
               </div>
 
@@ -225,7 +225,7 @@ export default function AiSwarmView({
                   type="text"
                   value={targetInput}
                   disabled
-                  className="w-full h-8 px-2.5 bg-[#111827] border border-[#1C273C] rounded text-slate-400 cursor-not-allowed"
+                  className="w-full h-8 px-2.5 bg-[#161616] border border-[#393939] rounded text-slate-400 cursor-not-allowed"
                 />
               </div>
             </div>
@@ -251,7 +251,7 @@ export default function AiSwarmView({
         <div className="lg:col-span-7 space-y-4">
           <div className="command-card p-4 space-y-3 min-h-[340px] flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between border-b border-[#1C273C] pb-2.5 mb-3">
+              <div className="flex items-center justify-between border-b border-[#393939] pb-2.5 mb-3">
                 <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-white">
                   Autonomous Swarm Audit Log
                 </h3>
@@ -275,7 +275,7 @@ export default function AiSwarmView({
               ) : (
                 <div className="space-y-2 max-h-[320px] overflow-y-auto">
                   {events.map((evt) => (
-                    <div key={evt.id} className="p-3 rounded bg-[#101726] border border-[#1C273C] space-y-1 font-mono text-xs">
+                    <div key={evt.id} className="p-3 rounded bg-[#262626] border border-[#393939] space-y-1 font-mono text-xs">
                       <div className="flex items-center justify-between text-[10px]">
                         <span className="font-bold text-purple-400">{evt.agentCodename}</span>
                         <span className="text-slate-400">{new Date(evt.timestamp).toLocaleTimeString()}</span>
@@ -292,7 +292,7 @@ export default function AiSwarmView({
               )}
             </div>
 
-            <div className="text-[10px] font-mono text-slate-400 pt-3 border-t border-[#1C273C] flex items-center justify-between">
+            <div className="text-[10px] font-mono text-slate-400 pt-3 border-t border-[#393939] flex items-center justify-between">
               <span>Swarm Consensus Engine: BFT Mesh</span>
               <span className="text-slate-500">Zero Simulated Telemetry</span>
             </div>

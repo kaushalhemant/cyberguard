@@ -13,10 +13,10 @@ export function generateScanPdf(scan: ScanResult): boolean {
       format: 'a4',
     });
 
-    const primaryCyan = [0, 229, 255];   // #00E5FF
-    const darkSlate = [9, 13, 20];       // #090D14
-    const bgCard = [17, 22, 34];         // #111622
-    const borderGray = [38, 49, 71];     // #263147
+    const primaryCyan = [0, 229, 255];   // #78A9FF
+    const darkSlate = [9, 13, 20];       // #0D0D0D
+    const bgCard = [17, 22, 34];         // #161616
+    const borderGray = [38, 49, 71];     // #525252
 
     const scanId = (scan.id || 'AUDIT-' + Date.now().toString(36)).toUpperCase();
     const timestampStr = scan.timestamp ? new Date(scan.timestamp).toLocaleString() : new Date().toLocaleString();

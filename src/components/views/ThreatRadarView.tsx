@@ -99,7 +99,7 @@ export default function ThreatRadarView() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-1.5 bg-[#101726] p-1 rounded-md border border-[#1C273C]">
+        <div className="flex items-center gap-1.5 bg-[#262626] p-1 rounded-md border border-[#393939]">
           <button
             onClick={() => setActiveTab('alerts')}
             className={`px-3 py-1.5 rounded text-xs font-mono font-bold uppercase transition-colors ${
@@ -128,7 +128,7 @@ export default function ThreatRadarView() {
         <div className="space-y-3">
           {alerts.map((alt) => (
             <div key={alt.id} className="command-card p-4 space-y-2 hover:border-blue-500/40 transition-colors">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C273C] pb-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#393939] pb-2">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-blue-400">{alt.id}</span>
                   <span className="text-slate-500">•</span>
@@ -161,7 +161,7 @@ export default function ThreatRadarView() {
         <div className="space-y-3">
           {tactics.map((tac) => (
             <div key={tac.id} className="command-card p-4 space-y-3 hover:border-purple-500/40 transition-colors">
-              <div className="flex items-center justify-between border-b border-[#1C273C] pb-2">
+              <div className="flex items-center justify-between border-b border-[#393939] pb-2">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-purple-400">{tac.id}</span>
                   <h3 className="font-sans text-sm font-bold text-white">{tac.name}</h3>
@@ -176,7 +176,7 @@ export default function ThreatRadarView() {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-sans">
-                <div className="bg-[#101726] p-3 rounded border border-[#1C273C] space-y-1">
+                <div className="bg-[#262626] p-3 rounded border border-[#393939] space-y-1">
                   <strong className="text-amber-400 font-mono text-[10px] uppercase block">Key Red Flags:</strong>
                   <ul className="space-y-0.5 text-slate-300 list-disc list-inside">
                     {tac.redFlags.map((rf, idx) => (
@@ -184,7 +184,7 @@ export default function ThreatRadarView() {
                     ))}
                   </ul>
                 </div>
-                <div className="bg-[#101726] p-3 rounded border border-[#1C273C] space-y-1">
+                <div className="bg-[#262626] p-3 rounded border border-[#393939] space-y-1">
                   <strong className="text-emerald-400 font-mono text-[10px] uppercase block">Defensive Prevention:</strong>
                   <p className="text-slate-300">{tac.prevention}</p>
                 </div>

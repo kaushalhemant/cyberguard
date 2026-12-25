@@ -210,7 +210,7 @@ export default function InvestigationTable({
                 setCurrentPage(1);
               }}
               placeholder="Filter assets..."
-              className="w-full h-7.5 pl-8 pr-2.5 bg-[#121B2D] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-400 focus:border-blue-500"
+              className="w-full h-7.5 pl-8 pr-2.5 bg-[#262626] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-400 focus:border-blue-500"
             />
           </div>
 
@@ -220,7 +220,7 @@ export default function InvestigationTable({
               setSelectedType(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-7.5 px-2 bg-[#121B2D] border border-[#1C273C] rounded text-xs text-slate-300 focus:border-blue-500 cursor-pointer"
+            className="h-7.5 px-2 bg-[#262626] border border-[#393939] rounded text-xs text-slate-300 focus:border-blue-500 cursor-pointer"
           >
             <option value="all">All Types</option>
             <option value="url">URLs & Links</option>
@@ -237,7 +237,7 @@ export default function InvestigationTable({
               setSelectedSeverity(e.target.value);
               setCurrentPage(1);
             }}
-            className="h-7.5 px-2 bg-[#121B2D] border border-[#1C273C] rounded text-xs text-slate-300 focus:border-blue-500 cursor-pointer"
+            className="h-7.5 px-2 bg-[#262626] border border-[#393939] rounded text-xs text-slate-300 focus:border-blue-500 cursor-pointer"
           >
             <option value="all">All Severities</option>
             <option value="critical">Critical</option>
@@ -249,10 +249,10 @@ export default function InvestigationTable({
       </div>
 
       {/* Responsive Table Container */}
-      <div className="overflow-x-auto rounded border border-[#1C273C]">
+      <div className="overflow-x-auto rounded border border-[#393939]">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-[#101728] border-b border-[#1C273C] text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <tr className="bg-[#262626] border-b border-[#393939] text-[10px] font-mono uppercase tracking-wider text-slate-400">
               <th className="py-2.5 px-3 font-semibold">Asset / Indicator</th>
               <th className="py-2.5 px-3 font-semibold">Type</th>
               <th className="py-2.5 px-3 font-semibold">Severity</th>
@@ -262,7 +262,7 @@ export default function InvestigationTable({
               <th className="py-2.5 px-3 font-semibold text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#1C273C]/60 text-xs font-sans">
+          <tbody className="divide-y divide-[#393939]/60 text-xs font-sans">
             {paginatedItems.length === 0 ? (
               <tr>
                 <td colSpan={7} className="py-8 text-center text-slate-400 font-mono text-xs">
@@ -273,12 +273,12 @@ export default function InvestigationTable({
               paginatedItems.map((item) => (
                 <tr 
                   key={item.id} 
-                  className="hover:bg-[#131D31] transition-colors group"
+                  className="hover:bg-[#262626] transition-colors group"
                 >
                   {/* Indicator / Asset Name */}
                   <td className="py-2.5 px-3 font-medium text-slate-200">
                     <div className="flex items-center gap-2 max-w-[280px]">
-                      <div className="p-1 rounded bg-[#162136] border border-[#202E48] shrink-0">
+                      <div className="p-1 rounded bg-[#2C2C2C] border border-[#525252] shrink-0">
                         {getTypeIcon(item.type)}
                       </div>
                       <span className="font-mono text-[11px] truncate text-slate-200" title={item.name}>
@@ -354,7 +354,7 @@ export default function InvestigationTable({
           <button
             onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
             disabled={currentPage <= 1}
-            className="p-1 rounded bg-[#121B2D] border border-[#1C273C] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+            className="p-1 rounded bg-[#262626] border border-[#393939] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
@@ -364,7 +364,7 @@ export default function InvestigationTable({
           <button
             onClick={() => setCurrentPage(p => Math.min(p + 1, totalPages))}
             disabled={currentPage >= totalPages}
-            className="p-1 rounded bg-[#121B2D] border border-[#1C273C] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+            className="p-1 rounded bg-[#262626] border border-[#393939] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>

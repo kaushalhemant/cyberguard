@@ -26,32 +26,32 @@ export default function MetricCard({
     blue: {
       border: 'border-blue-500/20 hover:border-blue-500/40',
       iconBg: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
-      glow: 'shadow-[0_0_15px_rgba(59,130,246,0.06)]'
+      glow: ''
     },
     purple: {
       border: 'border-purple-500/20 hover:border-purple-500/40',
       iconBg: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
-      glow: 'shadow-[0_0_15px_rgba(168,85,247,0.06)]'
+      glow: ''
     },
     cyan: {
       border: 'border-cyan-500/20 hover:border-cyan-500/40',
       iconBg: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
-      glow: 'shadow-[0_0_15px_rgba(6,182,212,0.06)]'
+      glow: ''
     },
     red: {
       border: 'border-red-500/20 hover:border-red-500/40',
       iconBg: 'bg-red-500/10 text-red-400 border-red-500/30',
-      glow: 'shadow-[0_0_15px_rgba(239,68,68,0.06)]'
+      glow: ''
     },
     amber: {
       border: 'border-amber-500/20 hover:border-amber-500/40',
       iconBg: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
-      glow: 'shadow-[0_0_15px_rgba(245,158,11,0.06)]'
+      glow: ''
     },
     emerald: {
       border: 'border-emerald-500/20 hover:border-emerald-500/40',
       iconBg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-      glow: 'shadow-[0_0_15px_rgba(16,185,129,0.06)]'
+      glow: ''
     }
   };
 
@@ -67,9 +67,9 @@ export default function MetricCard({
   return (
     <div
       onClick={onClick}
-      className={`bg-[#0D1322] border rounded-lg p-3.5 transition-all relative overflow-hidden ${
+      className={`bg-[#262626] border rounded-lg p-3.5 transition-all relative overflow-hidden ${
         scheme.border
-      } ${scheme.glow} ${onClick ? 'cursor-pointer hover:bg-[#111A2E]' : ''}`}
+      } ${scheme.glow} ${onClick ? 'cursor-pointer hover:bg-[#262626]' : ''}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="space-y-1 min-w-0">
@@ -94,7 +94,7 @@ export default function MetricCard({
       </div>
 
       {trend && (
-        <div className="mt-2.5 pt-2 border-t border-[#1C273C]/60 flex items-center justify-between text-[10px] font-mono">
+        <div className="mt-2.5 pt-2 border-t border-[#393939]/60 flex items-center justify-between text-[10px] font-mono">
           <span className={`px-1.5 py-0.5 rounded border font-semibold ${trendStyles[trendType]}`}>
             {trend}
           </span>

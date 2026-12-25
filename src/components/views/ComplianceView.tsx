@@ -60,7 +60,7 @@ export default function ComplianceView({
             </h3>
 
             <div className="space-y-2.5 font-sans text-xs">
-              <div className="p-3 rounded bg-[#101726] border border-[#1C273C] space-y-1">
+              <div className="p-3 rounded bg-[#262626] border border-[#393939] space-y-1">
                 <div className="font-bold text-white flex items-center gap-1.5 font-mono text-[11px]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>TRANSIENT INBOX & PAYLOAD AUDITING</span>
@@ -70,7 +70,7 @@ export default function ComplianceView({
                 </p>
               </div>
 
-              <div className="p-3 rounded bg-[#101726] border border-[#1C273C] space-y-1">
+              <div className="p-3 rounded bg-[#262626] border border-[#393939] space-y-1">
                 <div className="font-bold text-white flex items-center gap-1.5 font-mono text-[11px]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>NO DATA BROKERAGE OR COMMERCIAL MONETIZATION</span>
@@ -80,7 +80,7 @@ export default function ComplianceView({
                 </p>
               </div>
 
-              <div className="p-3 rounded bg-[#101726] border border-[#1C273C] space-y-1">
+              <div className="p-3 rounded bg-[#262626] border border-[#393939] space-y-1">
                 <div className="font-bold text-white flex items-center gap-1.5 font-mono text-[11px]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>DETERMINISTIC TRANSPARENCY</span>
@@ -120,7 +120,7 @@ export default function ComplianceView({
                 Initiate Cryptographic History Wipe
               </button>
             ) : (
-              <div className="p-3 rounded bg-[#101726] border border-red-500/40 space-y-2.5">
+              <div className="p-3 rounded bg-[#262626] border border-red-500/40 space-y-2.5">
                 <span className="text-xs font-mono text-red-300 block">
                   Confirm permanent purge of all investigation records?
                 </span>
@@ -134,7 +134,7 @@ export default function ComplianceView({
                   </button>
                   <button
                     onClick={() => setConfirmErasure(false)}
-                    className="flex-1 py-1.5 rounded bg-[#162136] hover:bg-[#1E2D48] text-slate-300 font-mono text-xs transition-colors"
+                    className="flex-1 py-1.5 rounded bg-[#2C2C2C] hover:bg-[#474747] text-slate-300 font-mono text-xs transition-colors"
                   >
                     Cancel
                   </button>

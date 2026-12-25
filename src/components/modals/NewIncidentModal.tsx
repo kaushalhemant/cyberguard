@@ -50,8 +50,8 @@ export default function NewIncidentModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-[#0D1424] border border-[#1C273C] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative">
-        <div className="flex items-center justify-between border-b border-[#1C273C] pb-3">
+      <div className="bg-[#262626] border border-[#393939] rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl relative">
+        <div className="flex items-center justify-between border-b border-[#393939] pb-3">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400">
               <AlertOctagon className="w-4 h-4" />
@@ -78,7 +78,7 @@ export default function NewIncidentModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Spearphishing campaign targeting finance execs"
-              className="w-full h-8 px-2.5 bg-[#111827] border border-[#1C273C] rounded text-slate-200 placeholder-slate-500 focus:border-blue-500 font-sans"
+              className="w-full h-8 px-2.5 bg-[#161616] border border-[#393939] rounded text-slate-200 placeholder-slate-500 focus:border-blue-500 font-sans"
             />
           </div>
 
@@ -90,7 +90,7 @@ export default function NewIncidentModal({
               value={target}
               onChange={(e) => setTarget(e.target.value)}
               placeholder="e.g. secure-login-portal.org or 185.220.101.5"
-              className="w-full h-8 px-2.5 bg-[#111827] border border-[#1C273C] rounded text-slate-200 placeholder-slate-500 focus:border-blue-500"
+              className="w-full h-8 px-2.5 bg-[#161616] border border-[#393939] rounded text-slate-200 placeholder-slate-500 focus:border-blue-500"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function NewIncidentModal({
               <select
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value as any)}
-                className="w-full h-8 px-2 bg-[#111827] border border-[#1C273C] rounded text-slate-300"
+                className="w-full h-8 px-2 bg-[#161616] border border-[#393939] rounded text-slate-300"
               >
                 <option value="critical">Critical</option>
                 <option value="high">High</option>
@@ -114,7 +114,7 @@ export default function NewIncidentModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
-                className="w-full h-8 px-2 bg-[#111827] border border-[#1C273C] rounded text-slate-300"
+                className="w-full h-8 px-2 bg-[#161616] border border-[#393939] rounded text-slate-300"
               >
                 <option value="Phishing">Phishing</option>
                 <option value="Malware Payload">Malware Payload</option>
@@ -134,7 +134,7 @@ export default function NewIncidentModal({
                 value={mitreTactic}
                 onChange={(e) => setMitreTactic(e.target.value)}
                 placeholder="e.g. Initial Access"
-                className="w-full h-8 px-2.5 bg-[#111827] border border-[#1C273C] rounded text-slate-200"
+                className="w-full h-8 px-2.5 bg-[#161616] border border-[#393939] rounded text-slate-200"
               />
             </div>
 
@@ -145,7 +145,7 @@ export default function NewIncidentModal({
                 value={mitreTechniqueId}
                 onChange={(e) => setMitreTechniqueId(e.target.value)}
                 placeholder="e.g. T1566.002"
-                className="w-full h-8 px-2.5 bg-[#111827] border border-[#1C273C] rounded text-slate-200"
+                className="w-full h-8 px-2.5 bg-[#161616] border border-[#393939] rounded text-slate-200"
               />
             </div>
           </div>
@@ -157,15 +157,15 @@ export default function NewIncidentModal({
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Observed threat context..."
               rows={2}
-              className="w-full p-2 bg-[#111827] border border-[#1C273C] rounded text-slate-200 font-sans"
+              className="w-full p-2 bg-[#161616] border border-[#393939] rounded text-slate-200 font-sans"
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#1C273C]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-[#393939]">
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 rounded bg-[#162136] hover:bg-[#1E2D48] text-slate-300 text-xs font-mono transition-colors"
+              className="px-3 py-1.5 rounded bg-[#2C2C2C] hover:bg-[#474747] text-slate-300 text-xs font-mono transition-colors"
             >
               Cancel
             </button>

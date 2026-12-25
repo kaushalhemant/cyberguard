@@ -34,7 +34,7 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen bg-[#080C14] text-[#F1F5F9] font-sans ${theme === 'midnight' ? 'theme-midnight' : ''}`}>
+    <div className={`min-h-screen bg-[#161616] text-[#F4F4F4] font-sans ${theme === 'midnight' ? 'theme-midnight' : ''}`}>
       {activeView === 'dashboard' ? (
         <Dashboard
           user={user}
@@ -47,10 +47,10 @@ export default function App() {
       ) : (
         selectedScan && (
           <div className="min-h-screen p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1C273C] pb-3 print:hidden">
+            <div className="flex items-center justify-between border-b border-[#393939] pb-3 print:hidden">
               <button
                 onClick={() => setActiveView('dashboard')}
-                className="px-3 py-1.5 rounded bg-[#121B2D] hover:bg-[#18243C] text-slate-200 border border-[#1C273C] font-mono text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded bg-[#262626] hover:bg-[#393939] text-slate-200 border border-[#393939] font-mono text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4 text-blue-400" />
                 <span>Return to Command Center</span>

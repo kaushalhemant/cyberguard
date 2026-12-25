@@ -108,10 +108,10 @@ export default function UsageAudit({ scans, onSelectReport }: UsageAuditProps) {
   return (
     <div className="soc-panel p-4 space-y-4 font-mono text-xs">
       {/* Header Panel */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#263147] pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#525252] pb-3">
         <div className="space-y-0.5">
-          <div className="flex items-center gap-1.5 text-[#00E5FF] text-[10px] font-bold">
-            <Lock className="w-3.5 h-3.5 text-[#00E5FF]" />
+          <div className="flex items-center gap-1.5 text-[#78A9FF] text-[10px] font-bold">
+            <Lock className="w-3.5 h-3.5 text-[#78A9FF]" />
             <span>SESSION AUDIT TRAIL LOG</span>
           </div>
           <h3 className="text-sm font-bold uppercase text-white font-display">System Usage & Compliance Log</h3>
@@ -128,19 +128,19 @@ export default function UsageAudit({ scans, onSelectReport }: UsageAuditProps) {
             </button>
 
             {downloadDropdown && (
-              <div className="absolute right-0 mt-1 w-44 bg-[#111622] border border-[#263147] rounded-sm p-1 z-50 shadow-none font-mono text-[10px]">
+              <div className="absolute right-0 mt-1 w-44 bg-[#161616] border border-[#525252] rounded-sm p-1 z-50 shadow-none font-mono text-[10px]">
                 <button
                   onClick={exportToCSV}
-                  className="w-full text-left px-2 py-1.5 text-[#ECEFF4] hover:bg-[#181F2E] flex items-center gap-2 cursor-pointer"
+                  className="w-full text-left px-2 py-1.5 text-[#F4F4F4] hover:bg-[#2C2C2C] flex items-center gap-2 cursor-pointer"
                 >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#00E676]" />
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#42BE65]" />
                   <span>Download CSV</span>
                 </button>
                 <button
                   onClick={exportToJSON}
-                  className="w-full text-left px-2 py-1.5 text-[#ECEFF4] hover:bg-[#181F2E] flex items-center gap-2 cursor-pointer"
+                  className="w-full text-left px-2 py-1.5 text-[#F4F4F4] hover:bg-[#2C2C2C] flex items-center gap-2 cursor-pointer"
                 >
-                  <FileCode className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <FileCode className="w-3.5 h-3.5 text-[#78A9FF]" />
                   <span>Download JSON</span>
                 </button>
               </div>
@@ -151,15 +151,15 @@ export default function UsageAudit({ scans, onSelectReport }: UsageAuditProps) {
 
       {/* Logs Table */}
       {scans.length === 0 ? (
-        <div className="bg-[#090D14] border border-[#263147] p-6 text-center text-[#7E8B9B] space-y-1">
-          <HelpCircle className="w-5 h-5 mx-auto text-[#7E8B9B]" />
+        <div className="bg-[#0D0D0D] border border-[#525252] p-6 text-center text-[#A8A8A8] space-y-1">
+          <HelpCircle className="w-5 h-5 mx-auto text-[#A8A8A8]" />
           <p>No historical executions audited under this session.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto border border-[#263147] bg-[#090D14]">
-          <table className="w-full text-left font-mono text-[11px] text-[#ECEFF4]">
+        <div className="overflow-x-auto border border-[#525252] bg-[#0D0D0D]">
+          <table className="w-full text-left font-mono text-[11px] text-[#F4F4F4]">
             <thead>
-              <tr className="bg-[#181F2E] border-b border-[#263147] text-[#7E8B9B] text-[10px] uppercase font-bold">
+              <tr className="bg-[#2C2C2C] border-b border-[#525252] text-[#A8A8A8] text-[10px] uppercase font-bold">
                 <th className="py-2 px-3">Timestamp / ID</th>
                 <th className="py-2 px-3">Module</th>
                 <th className="py-2 px-3">Target (Masked)</th>
@@ -168,22 +168,22 @@ export default function UsageAudit({ scans, onSelectReport }: UsageAuditProps) {
                 <th className="py-2 px-3 text-right">Inspect</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#263147]">
+            <tbody className="divide-y divide-[#525252]">
               {scans.map((scan) => {
                 const threat = getThreatLevel(scan.riskScore);
                 const moduleStr = getModuleLabel(scan.scanType);
                 const targetStr = maskTarget(scan.scanType === 'link' ? scan.targetLink || '' : scan.scanType === 'image' ? scan.imageFileName || '' : scan.targetEmail, scan.scanType);
                 
                 return (
-                  <tr key={scan.id} className="hover:bg-[#181F2E] transition-colors">
+                  <tr key={scan.id} className="hover:bg-[#2C2C2C] transition-colors">
                     <td className="py-2 px-3">
                       <span className="text-white font-semibold block">{new Date(scan.timestamp).toLocaleTimeString()}</span>
-                      <span className="text-[9px] text-[#7E8B9B]">{scan.id.substring(0, 10)}</span>
+                      <span className="text-[9px] text-[#A8A8A8]">{scan.id.substring(0, 10)}</span>
                     </td>
-                    <td className="py-2 px-3 text-[#ECEFF4]">
+                    <td className="py-2 px-3 text-[#F4F4F4]">
                       {moduleStr}
                     </td>
-                    <td className="py-2 px-3 text-[#7E8B9B] select-all">
+                    <td className="py-2 px-3 text-[#A8A8A8] select-all">
                       {targetStr}
                     </td>
                     <td className="py-2 px-3 font-bold text-white">
@@ -200,7 +200,7 @@ export default function UsageAudit({ scans, onSelectReport }: UsageAuditProps) {
                         className="btn-soc p-1 text-[10px]"
                         title="Review audited record"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#00E5FF]" />
+                        <Eye className="w-3.5 h-3.5 text-[#78A9FF]" />
                       </button>
                     </td>
                   </tr>

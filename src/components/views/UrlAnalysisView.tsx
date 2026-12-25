@@ -62,19 +62,19 @@ export default function UrlAnalysisView({
           <span className="text-[10px] font-mono text-slate-400 uppercase">Presets:</span>
           <button
             onClick={() => handleSample('https://secure-update-portal.org')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-red-500/30 text-red-300 text-[10px] font-mono transition-colors"
           >
             🚨 Phishing Portal
           </button>
           <button
             onClick={() => handleSample('http://192.168.1.1/admin')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-amber-500/30 text-amber-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-amber-500/30 text-amber-300 text-[10px] font-mono transition-colors"
           >
             🛡️ SSRF Block Test
           </button>
           <button
             onClick={() => handleSample('https://github.com')}
-            className="px-2 py-1 rounded bg-[#131C2E] hover:bg-[#1A263D] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
+            className="px-2 py-1 rounded bg-[#1C1C1C] hover:bg-[#393939] border border-emerald-500/30 text-emerald-300 text-[10px] font-mono transition-colors"
           >
             🟢 Verified Domain
           </button>
@@ -102,7 +102,7 @@ export default function UrlAnalysisView({
                     value={urlInput}
                     onChange={(e) => setUrlInput(e.target.value)}
                     placeholder="e.g. https://login-bank-verification.com"
-                    className="w-full h-9 pl-9 pr-3 bg-[#111827] border border-[#1C273C] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
+                    className="w-full h-9 pl-9 pr-3 bg-[#161616] border border-[#393939] rounded text-xs text-slate-200 placeholder-slate-500 focus:border-blue-500 font-mono"
                   />
                 </div>
               </div>
@@ -117,7 +117,7 @@ export default function UrlAnalysisView({
               <button
                 type="submit"
                 disabled={!urlInput.trim() || loading}
-                className="w-full py-2.5 px-4 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold font-sans text-xs uppercase tracking-wider transition-all shadow-[0_0_12px_rgba(59,130,246,0.3)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full py-2.5 px-4 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-bold font-sans text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
@@ -133,7 +133,7 @@ export default function UrlAnalysisView({
               </button>
             </form>
 
-            <div className="text-[10px] font-mono text-slate-400 space-y-1 pt-1 border-t border-[#1C273C]">
+            <div className="text-[10px] font-mono text-slate-400 space-y-1 pt-1 border-t border-[#393939]">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Zero-Trust SSRF Defense: Loopback & RFC 1918 subnets blocked</span>
@@ -164,7 +164,7 @@ export default function UrlAnalysisView({
             <div className="space-y-4">
               {/* Verdict Summary Card */}
               <div className="command-card p-4 space-y-3 border-blue-500/30">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1C273C] pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#393939] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono text-slate-400 uppercase">Target:</span>
@@ -203,14 +203,14 @@ export default function UrlAnalysisView({
                       {currentScan.riskScore} / 100
                     </span>
                   </div>
-                  <div className="w-full h-2.5 bg-[#090D14] border border-[#1C273C] rounded-full overflow-hidden flex">
+                  <div className="w-full h-2.5 bg-[#0D0D0D] border border-[#393939] rounded-full overflow-hidden flex">
                     <div 
                       className={`h-full transition-all duration-500 ${
                         currentScan.riskScore >= 70 
-                          ? 'bg-gradient-to-r from-red-600 to-red-400' 
+                          ? 'bg-red-500' 
                           : (currentScan.riskScore >= 40 
-                            ? 'bg-gradient-to-r from-amber-600 to-amber-400' 
-                            : 'bg-gradient-to-r from-emerald-600 to-emerald-400')
+                            ? 'bg-amber-500' 
+                            : 'bg-emerald-500')
                       }`}
                       style={{ width: `${Math.max(currentScan.riskScore, 5)}%` }}
                     />
@@ -227,7 +227,7 @@ export default function UrlAnalysisView({
                   </h4>
                   <ul className="space-y-1.5 text-xs font-sans text-slate-300">
                     {currentScan.detectedThreats.map((threat, idx) => (
-                      <li key={idx} className="flex items-start gap-2 bg-[#101726] border border-[#1C273C] p-2 rounded">
+                      <li key={idx} className="flex items-start gap-2 bg-[#262626] border border-[#393939] p-2 rounded">
                         <span className="text-red-400 font-mono font-bold">•</span>
                         <span>{threat}</span>
                       </li>
@@ -244,7 +244,7 @@ export default function UrlAnalysisView({
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
-                  <div className="p-2.5 rounded bg-[#111827] border border-[#1C273C] space-y-1">
+                  <div className="p-2.5 rounded bg-[#161616] border border-[#393939] space-y-1">
                     <span className="text-slate-400 block text-[10px]">DNS IP Resolutions</span>
                     <span className="text-white font-bold block truncate">
                       {currentScan.evidence?.observed?.resolvedIps?.length > 0 
@@ -257,7 +257,7 @@ export default function UrlAnalysisView({
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded bg-[#111827] border border-[#1C273C] space-y-1">
+                  <div className="p-2.5 rounded bg-[#161616] border border-[#393939] space-y-1">
                     <span className="text-slate-400 block text-[10px]">VirusTotal AV Scan</span>
                     <span className="text-slate-200 font-bold block">
                       {currentScan.evidence?.externallyVerified?.virusTotal
@@ -273,7 +273,7 @@ export default function UrlAnalysisView({
                 </div>
 
                 {currentScan.evidence?.limitations && (
-                  <div className="p-2.5 rounded bg-[#0E1524] border border-[#1C273C] text-[10px] font-mono text-slate-400 flex items-start gap-2">
+                  <div className="p-2.5 rounded bg-[#262626] border border-[#393939] text-[10px] font-mono text-slate-400 flex items-start gap-2">
                     <Lock className="w-3.5 h-3.5 shrink-0 text-blue-400 mt-0.5" />
                     <span><strong>Limitations Note</strong>: {currentScan.evidence.limitations}</span>
                   </div>

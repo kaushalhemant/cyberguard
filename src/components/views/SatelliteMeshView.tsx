@@ -105,7 +105,7 @@ export default function SatelliteMeshView({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {nodes.map((node) => (
-            <div key={node.id} className="p-3.5 rounded bg-[#101726] border border-[#1C273C] space-y-2 font-mono text-xs">
+            <div key={node.id} className="p-3.5 rounded bg-[#262626] border border-[#393939] space-y-2 font-mono text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-cyan-300">{node.name}</span>
                 <span className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
@@ -113,7 +113,7 @@ export default function SatelliteMeshView({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-1.5 text-[10px] bg-[#090D14] p-2 rounded border border-[#1C273C]">
+              <div className="grid grid-cols-2 gap-1.5 text-[10px] bg-[#0D0D0D] p-2 rounded border border-[#393939]">
                 <div>
                   <span className="text-slate-400 block">Altitude:</span>
                   <span className="text-white font-bold">{node.altitudeKm} km</span>
