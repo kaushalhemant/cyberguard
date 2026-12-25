@@ -1,4 +1,4 @@
-nvdcve-2.0-modified.json linguist-generated=true
-eng.traineddata linguist-vendored=true
-db.json linguist-generated=true
-sublime-rules/** linguist-vendored=true
+nvdcve-2.0-modified.json linguist-generated
+eng.traineddata linguist-vendored
+sublime-rules/** linguist-vendored
+db.json linguist-generated
